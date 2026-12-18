@@ -1154,11 +1154,11 @@ module Reacon
     # @param capability [String] 
     # @param execute_integration_capability_request [ExecuteIntegrationCapabilityRequest] 
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :x_lumenreach_integration Optional origin signing profile. If any origin header is present, all five are required.
-    # @option opts [String] :x_lumenreach_install_id Required together with the other Segment origin headers when origin signing is used.
-    # @option opts [String] :x_lumenreach_timestamp Required together with the other Segment origin headers when origin signing is used.
-    # @option opts [String] :x_lumenreach_event_id Required together with the other Segment origin headers when origin signing is used.
-    # @option opts [String] :x_lumenreach_signature Required together with the other Segment origin headers when origin signing is used.
+    # @option opts [String] :x_reacon_integration Optional origin signing profile. If any origin header is present, all five are required.
+    # @option opts [String] :x_reacon_install_id Required together with the other Segment origin headers when origin signing is used.
+    # @option opts [String] :x_reacon_timestamp Required together with the other Segment origin headers when origin signing is used.
+    # @option opts [String] :x_reacon_event_id Required together with the other Segment origin headers when origin signing is used.
+    # @option opts [String] :x_reacon_signature Required together with the other Segment origin headers when origin signing is used.
     # @return [IntegrationCapabilityResponse]
     def execute_integration_capability(capability, execute_integration_capability_request, opts = {})
       data, _status_code, _headers = execute_integration_capability_with_http_info(capability, execute_integration_capability_request, opts)
@@ -1170,11 +1170,11 @@ module Reacon
     # @param capability [String] 
     # @param execute_integration_capability_request [ExecuteIntegrationCapabilityRequest] 
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :x_lumenreach_integration Optional origin signing profile. If any origin header is present, all five are required.
-    # @option opts [String] :x_lumenreach_install_id Required together with the other Segment origin headers when origin signing is used.
-    # @option opts [String] :x_lumenreach_timestamp Required together with the other Segment origin headers when origin signing is used.
-    # @option opts [String] :x_lumenreach_event_id Required together with the other Segment origin headers when origin signing is used.
-    # @option opts [String] :x_lumenreach_signature Required together with the other Segment origin headers when origin signing is used.
+    # @option opts [String] :x_reacon_integration Optional origin signing profile. If any origin header is present, all five are required.
+    # @option opts [String] :x_reacon_install_id Required together with the other Segment origin headers when origin signing is used.
+    # @option opts [String] :x_reacon_timestamp Required together with the other Segment origin headers when origin signing is used.
+    # @option opts [String] :x_reacon_event_id Required together with the other Segment origin headers when origin signing is used.
+    # @option opts [String] :x_reacon_signature Required together with the other Segment origin headers when origin signing is used.
     # @return [Array<(IntegrationCapabilityResponse, Integer, Hash)>] IntegrationCapabilityResponse data, response status code and response headers
     def execute_integration_capability_with_http_info(capability, execute_integration_capability_request, opts = {})
       if @api_client.config.debugging
@@ -1194,8 +1194,8 @@ module Reacon
         fail ArgumentError, "Missing the required parameter 'execute_integration_capability_request' when calling IntegrationsApi.execute_integration_capability"
       end
       allowable_values = ["segment"]
-      if @api_client.config.client_side_validation && opts[:'x_lumenreach_integration'] && !allowable_values.include?(opts[:'x_lumenreach_integration'])
-        fail ArgumentError, "invalid value for \"x_lumenreach_integration\", must be one of #{allowable_values}"
+      if @api_client.config.client_side_validation && opts[:'x_reacon_integration'] && !allowable_values.include?(opts[:'x_reacon_integration'])
+        fail ArgumentError, "invalid value for \"x_reacon_integration\", must be one of #{allowable_values}"
       end
       # resource path
       local_var_path = '/v1/actions/{capability}'.sub('{capability}', CGI.escape(capability.to_s))
@@ -1212,11 +1212,11 @@ module Reacon
       if !content_type.nil?
           header_params['Content-Type'] = content_type
       end
-      header_params[:'x-lumenreach-integration'] = opts[:'x_lumenreach_integration'] if !opts[:'x_lumenreach_integration'].nil?
-      header_params[:'x-lumenreach-install-id'] = opts[:'x_lumenreach_install_id'] if !opts[:'x_lumenreach_install_id'].nil?
-      header_params[:'x-lumenreach-timestamp'] = opts[:'x_lumenreach_timestamp'] if !opts[:'x_lumenreach_timestamp'].nil?
-      header_params[:'x-lumenreach-event-id'] = opts[:'x_lumenreach_event_id'] if !opts[:'x_lumenreach_event_id'].nil?
-      header_params[:'x-lumenreach-signature'] = opts[:'x_lumenreach_signature'] if !opts[:'x_lumenreach_signature'].nil?
+      header_params[:'x-reacon-integration'] = opts[:'x_reacon_integration'] if !opts[:'x_reacon_integration'].nil?
+      header_params[:'x-reacon-install-id'] = opts[:'x_reacon_install_id'] if !opts[:'x_reacon_install_id'].nil?
+      header_params[:'x-reacon-timestamp'] = opts[:'x_reacon_timestamp'] if !opts[:'x_reacon_timestamp'].nil?
+      header_params[:'x-reacon-event-id'] = opts[:'x_reacon_event_id'] if !opts[:'x_reacon_event_id'].nil?
+      header_params[:'x-reacon-signature'] = opts[:'x_reacon_signature'] if !opts[:'x_reacon_signature'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}

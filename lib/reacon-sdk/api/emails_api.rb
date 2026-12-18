@@ -83,13 +83,13 @@ module Reacon
     end
 
     # List sources mentioning an email
-    # Returns a cursor page of source mentions. X-LR-Cursor and X-LR-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
+    # Returns a cursor page of source mentions. X-Reacon-Cursor and X-Reacon-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
     # @param email [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :limit 
     # @option opts [String] :cursor 
-    # @option opts [Integer] :x_lr_limit Overrides the query limit, then bounded to 1–500.
-    # @option opts [String] :x_lr_cursor Overrides the query cursor.
+    # @option opts [Integer] :x_reacon_limit Overrides the query limit, then bounded to 1–500.
+    # @option opts [String] :x_reacon_cursor Overrides the query cursor.
     # @return [EmailMentionsPage]
     def list_email_mentions(email, opts = {})
       data, _status_code, _headers = list_email_mentions_with_http_info(email, opts)
@@ -97,13 +97,13 @@ module Reacon
     end
 
     # List sources mentioning an email
-    # Returns a cursor page of source mentions. X-LR-Cursor and X-LR-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
+    # Returns a cursor page of source mentions. X-Reacon-Cursor and X-Reacon-Limit override query values. A full page can carry a cursor even if the next page is empty; continue until nextCursor is null.
     # @param email [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :limit 
     # @option opts [String] :cursor 
-    # @option opts [Integer] :x_lr_limit Overrides the query limit, then bounded to 1–500.
-    # @option opts [String] :x_lr_cursor Overrides the query cursor.
+    # @option opts [Integer] :x_reacon_limit Overrides the query limit, then bounded to 1–500.
+    # @option opts [String] :x_reacon_cursor Overrides the query cursor.
     # @return [Array<(EmailMentionsPage, Integer, Hash)>] EmailMentionsPage data, response status code and response headers
     def list_email_mentions_with_http_info(email, opts = {})
       if @api_client.config.debugging
@@ -121,12 +121,12 @@ module Reacon
         fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling EmailsApi.list_email_mentions, must be greater than or equal to 1.'
       end
 
-      if @api_client.config.client_side_validation && !opts[:'x_lr_limit'].nil? && opts[:'x_lr_limit'] > 500
-        fail ArgumentError, 'invalid value for "opts[:"x_lr_limit"]" when calling EmailsApi.list_email_mentions, must be smaller than or equal to 500.'
+      if @api_client.config.client_side_validation && !opts[:'x_reacon_limit'].nil? && opts[:'x_reacon_limit'] > 500
+        fail ArgumentError, 'invalid value for "opts[:"x_reacon_limit"]" when calling EmailsApi.list_email_mentions, must be smaller than or equal to 500.'
       end
 
-      if @api_client.config.client_side_validation && !opts[:'x_lr_limit'].nil? && opts[:'x_lr_limit'] < 1
-        fail ArgumentError, 'invalid value for "opts[:"x_lr_limit"]" when calling EmailsApi.list_email_mentions, must be greater than or equal to 1.'
+      if @api_client.config.client_side_validation && !opts[:'x_reacon_limit'].nil? && opts[:'x_reacon_limit'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"x_reacon_limit"]" when calling EmailsApi.list_email_mentions, must be greater than or equal to 1.'
       end
 
       # resource path
@@ -141,8 +141,8 @@ module Reacon
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
-      header_params[:'x-lr-limit'] = opts[:'x_lr_limit'] if !opts[:'x_lr_limit'].nil?
-      header_params[:'x-lr-cursor'] = opts[:'x_lr_cursor'] if !opts[:'x_lr_cursor'].nil?
+      header_params[:'x-reacon-limit'] = opts[:'x_reacon_limit'] if !opts[:'x_reacon_limit'].nil?
+      header_params[:'x-reacon-cursor'] = opts[:'x_reacon_cursor'] if !opts[:'x_reacon_cursor'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -174,7 +174,7 @@ module Reacon
     end
 
     # List and reveal emails for a domain
-    # Lists emails and optional sources. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-LR-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
+    # Lists emails and optional sources. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
     # @param domain [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :limit 
@@ -182,8 +182,8 @@ module Reacon
     # @option opts [String] :cursor 
     # @option opts [Integer] :sources_limit 
     # @option opts [String] :only_if_free 
-    # @option opts [String] :x_lr_cursor Overrides the query cursor.
-    # @option opts [Integer] :x_lr_limit Page size; capped by the query limit when both are provided.
+    # @option opts [String] :x_reacon_cursor Overrides the query cursor.
+    # @option opts [Integer] :x_reacon_limit Page size; capped by the query limit when both are provided.
     # @return [EmailPage]
     def list_emails(domain, opts = {})
       data, _status_code, _headers = list_emails_with_http_info(domain, opts)
@@ -191,7 +191,7 @@ module Reacon
     end
 
     # List and reveal emails for a domain
-    # Lists emails and optional sources. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-LR-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
+    # Lists emails and optional sources. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
     # @param domain [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :limit 
@@ -199,8 +199,8 @@ module Reacon
     # @option opts [String] :cursor 
     # @option opts [Integer] :sources_limit 
     # @option opts [String] :only_if_free 
-    # @option opts [String] :x_lr_cursor Overrides the query cursor.
-    # @option opts [Integer] :x_lr_limit Page size; capped by the query limit when both are provided.
+    # @option opts [String] :x_reacon_cursor Overrides the query cursor.
+    # @option opts [Integer] :x_reacon_limit Page size; capped by the query limit when both are provided.
     # @return [Array<(EmailPage, Integer, Hash)>] EmailPage data, response status code and response headers
     def list_emails_with_http_info(domain, opts = {})
       if @api_client.config.debugging
@@ -234,12 +234,12 @@ module Reacon
       if @api_client.config.client_side_validation && opts[:'only_if_free'] && !allowable_values.include?(opts[:'only_if_free'])
         fail ArgumentError, "invalid value for \"only_if_free\", must be one of #{allowable_values}"
       end
-      if @api_client.config.client_side_validation && !opts[:'x_lr_limit'].nil? && opts[:'x_lr_limit'] > 500
-        fail ArgumentError, 'invalid value for "opts[:"x_lr_limit"]" when calling EmailsApi.list_emails, must be smaller than or equal to 500.'
+      if @api_client.config.client_side_validation && !opts[:'x_reacon_limit'].nil? && opts[:'x_reacon_limit'] > 500
+        fail ArgumentError, 'invalid value for "opts[:"x_reacon_limit"]" when calling EmailsApi.list_emails, must be smaller than or equal to 500.'
       end
 
-      if @api_client.config.client_side_validation && !opts[:'x_lr_limit'].nil? && opts[:'x_lr_limit'] < 1
-        fail ArgumentError, 'invalid value for "opts[:"x_lr_limit"]" when calling EmailsApi.list_emails, must be greater than or equal to 1.'
+      if @api_client.config.client_side_validation && !opts[:'x_reacon_limit'].nil? && opts[:'x_reacon_limit'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"x_reacon_limit"]" when calling EmailsApi.list_emails, must be greater than or equal to 1.'
       end
 
       # resource path
@@ -258,8 +258,8 @@ module Reacon
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
-      header_params[:'x-lr-cursor'] = opts[:'x_lr_cursor'] if !opts[:'x_lr_cursor'].nil?
-      header_params[:'x-lr-limit'] = opts[:'x_lr_limit'] if !opts[:'x_lr_limit'].nil?
+      header_params[:'x-reacon-cursor'] = opts[:'x_reacon_cursor'] if !opts[:'x_reacon_cursor'].nil?
+      header_params[:'x-reacon-limit'] = opts[:'x_reacon_limit'] if !opts[:'x_reacon_limit'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -295,7 +295,7 @@ module Reacon
     # @param email [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :limit 
-    # @option opts [Integer] :x_lr_limit Overrides the query limit, then bounded to 1–500.
+    # @option opts [Integer] :x_reacon_limit Overrides the query limit, then bounded to 1–500.
     # @return [EmailRevealResponse]
     def reveal_email(email, opts = {})
       data, _status_code, _headers = reveal_email_with_http_info(email, opts)
@@ -307,7 +307,7 @@ module Reacon
     # @param email [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :limit 
-    # @option opts [Integer] :x_lr_limit Overrides the query limit, then bounded to 1–500.
+    # @option opts [Integer] :x_reacon_limit Overrides the query limit, then bounded to 1–500.
     # @return [Array<(EmailRevealResponse, Integer, Hash)>] EmailRevealResponse data, response status code and response headers
     def reveal_email_with_http_info(email, opts = {})
       if @api_client.config.debugging
@@ -325,12 +325,12 @@ module Reacon
         fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling EmailsApi.reveal_email, must be greater than or equal to 1.'
       end
 
-      if @api_client.config.client_side_validation && !opts[:'x_lr_limit'].nil? && opts[:'x_lr_limit'] > 500
-        fail ArgumentError, 'invalid value for "opts[:"x_lr_limit"]" when calling EmailsApi.reveal_email, must be smaller than or equal to 500.'
+      if @api_client.config.client_side_validation && !opts[:'x_reacon_limit'].nil? && opts[:'x_reacon_limit'] > 500
+        fail ArgumentError, 'invalid value for "opts[:"x_reacon_limit"]" when calling EmailsApi.reveal_email, must be smaller than or equal to 500.'
       end
 
-      if @api_client.config.client_side_validation && !opts[:'x_lr_limit'].nil? && opts[:'x_lr_limit'] < 1
-        fail ArgumentError, 'invalid value for "opts[:"x_lr_limit"]" when calling EmailsApi.reveal_email, must be greater than or equal to 1.'
+      if @api_client.config.client_side_validation && !opts[:'x_reacon_limit'].nil? && opts[:'x_reacon_limit'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"x_reacon_limit"]" when calling EmailsApi.reveal_email, must be greater than or equal to 1.'
       end
 
       # resource path
@@ -344,7 +344,7 @@ module Reacon
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
-      header_params[:'x-lr-limit'] = opts[:'x_lr_limit'] if !opts[:'x_lr_limit'].nil?
+      header_params[:'x-reacon-limit'] = opts[:'x_reacon_limit'] if !opts[:'x_reacon_limit'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -380,7 +380,7 @@ module Reacon
     # @param id [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :limit 
-    # @option opts [Integer] :x_lr_limit Overrides the query limit, then bounded to 1–500.
+    # @option opts [Integer] :x_reacon_limit Overrides the query limit, then bounded to 1–500.
     # @return [EmailRevealResponse]
     def reveal_email_by_id(id, opts = {})
       data, _status_code, _headers = reveal_email_by_id_with_http_info(id, opts)
@@ -392,7 +392,7 @@ module Reacon
     # @param id [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :limit 
-    # @option opts [Integer] :x_lr_limit Overrides the query limit, then bounded to 1–500.
+    # @option opts [Integer] :x_reacon_limit Overrides the query limit, then bounded to 1–500.
     # @return [Array<(EmailRevealResponse, Integer, Hash)>] EmailRevealResponse data, response status code and response headers
     def reveal_email_by_id_with_http_info(id, opts = {})
       if @api_client.config.debugging
@@ -410,12 +410,12 @@ module Reacon
         fail ArgumentError, 'invalid value for "opts[:"limit"]" when calling EmailsApi.reveal_email_by_id, must be greater than or equal to 1.'
       end
 
-      if @api_client.config.client_side_validation && !opts[:'x_lr_limit'].nil? && opts[:'x_lr_limit'] > 500
-        fail ArgumentError, 'invalid value for "opts[:"x_lr_limit"]" when calling EmailsApi.reveal_email_by_id, must be smaller than or equal to 500.'
+      if @api_client.config.client_side_validation && !opts[:'x_reacon_limit'].nil? && opts[:'x_reacon_limit'] > 500
+        fail ArgumentError, 'invalid value for "opts[:"x_reacon_limit"]" when calling EmailsApi.reveal_email_by_id, must be smaller than or equal to 500.'
       end
 
-      if @api_client.config.client_side_validation && !opts[:'x_lr_limit'].nil? && opts[:'x_lr_limit'] < 1
-        fail ArgumentError, 'invalid value for "opts[:"x_lr_limit"]" when calling EmailsApi.reveal_email_by_id, must be greater than or equal to 1.'
+      if @api_client.config.client_side_validation && !opts[:'x_reacon_limit'].nil? && opts[:'x_reacon_limit'] < 1
+        fail ArgumentError, 'invalid value for "opts[:"x_reacon_limit"]" when calling EmailsApi.reveal_email_by_id, must be greater than or equal to 1.'
       end
 
       # resource path
@@ -429,7 +429,7 @@ module Reacon
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
       header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
-      header_params[:'x-lr-limit'] = opts[:'x_lr_limit'] if !opts[:'x_lr_limit'].nil?
+      header_params[:'x-reacon-limit'] = opts[:'x_reacon_limit'] if !opts[:'x_reacon_limit'].nil?
 
       # form parameters
       form_params = opts[:form_params] || {}
