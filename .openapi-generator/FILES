@@ -398,7 +398,6 @@ lib/reacon-sdk/models/mail_post_inbox_by_message_id_reply_request.rb
 lib/reacon-sdk/models/mail_post_inbox_by_message_id_reply_response200.rb
 lib/reacon-sdk/models/mail_post_inbox_by_message_id_request.rb
 lib/reacon-sdk/models/mail_post_inbox_by_message_id_response200.rb
-lib/reacon-sdk/models/mail_post_inbox_by_message_id_response200_message.rb
 lib/reacon-sdk/models/mail_post_mailboxes_manual_request.rb
 lib/reacon-sdk/models/mail_post_mailboxes_manual_request_imap.rb
 lib/reacon-sdk/models/mail_post_mailboxes_manual_request_smtp.rb

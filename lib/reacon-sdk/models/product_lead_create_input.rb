@@ -148,7 +148,7 @@ module Reacon
         invalid_properties.push('invalid value for "email", the character length must be smaller than or equal to 320.')
       end
 
-      pattern = Regexp.new(/^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/)
+      pattern = Regexp.new(/^(?:[A-Za-z0-9_'+\-]+\.)*[A-Za-z0-9_'+\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/)
       if @email !~ pattern
         invalid_properties.push("invalid value for \"email\", must conform to the pattern #{pattern}.")
       end
@@ -187,7 +187,7 @@ module Reacon
       return false if !@company.nil? && @company.to_s.length > 200
       return false if @email.nil?
       return false if @email.to_s.length > 320
-      return false if @email !~ Regexp.new(/^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/)
+      return false if @email !~ Regexp.new(/^(?:[A-Za-z0-9_'+\-]+\.)*[A-Za-z0-9_'+\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/)
       return false if !@first_name.nil? && @first_name.to_s.length > 100
       return false if @idempotency_key.nil?
       return false if @idempotency_key.to_s.length > 200
@@ -222,7 +222,7 @@ module Reacon
         fail ArgumentError, 'invalid value for "email", the character length must be smaller than or equal to 320.'
       end
 
-      pattern = Regexp.new(/^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/)
+      pattern = Regexp.new(/^(?:[A-Za-z0-9_'+\-]+\.)*[A-Za-z0-9_'+\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/)
       if email !~ pattern
         fail ArgumentError, "invalid value for \"email\", must conform to the pattern #{pattern}."
       end
