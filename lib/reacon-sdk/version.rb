@@ -11,5 +11,5 @@ Generator version: 7.25.0
 =end
 
 module Reacon
-  VERSION = '8.0.0.beta.1'
+  VERSION = '9.0.0.beta.1'
 end
