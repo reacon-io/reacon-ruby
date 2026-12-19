@@ -429,31 +429,27 @@ module Reacon
     # Update a lead
     # Updates a lead visible to the authenticated team and returns the updated lead envelope. This endpoint uses POST. Missing leads or an update with no changes can return 404; do not automatically replay.
     # @param lead_id [String] 
-    # @param update_lead_request [UpdateLeadRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [UpdateLeadRequest] :update_lead_request 
     # @return [UpdateLeadResponse]
-    def update_lead(lead_id, update_lead_request, opts = {})
-      data, _status_code, _headers = update_lead_with_http_info(lead_id, update_lead_request, opts)
+    def update_lead(lead_id, opts = {})
+      data, _status_code, _headers = update_lead_with_http_info(lead_id, opts)
       data
     end
 
     # Update a lead
     # Updates a lead visible to the authenticated team and returns the updated lead envelope. This endpoint uses POST. Missing leads or an update with no changes can return 404; do not automatically replay.
     # @param lead_id [String] 
-    # @param update_lead_request [UpdateLeadRequest] 
     # @param [Hash] opts the optional parameters
+    # @option opts [UpdateLeadRequest] :update_lead_request 
     # @return [Array<(UpdateLeadResponse, Integer, Hash)>] UpdateLeadResponse data, response status code and response headers
-    def update_lead_with_http_info(lead_id, update_lead_request, opts = {})
+    def update_lead_with_http_info(lead_id, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: LeadsApi.update_lead ...'
       end
       # verify the required parameter 'lead_id' is set
       if @api_client.config.client_side_validation && lead_id.nil?
         fail ArgumentError, "Missing the required parameter 'lead_id' when calling LeadsApi.update_lead"
-      end
-      # verify the required parameter 'update_lead_request' is set
-      if @api_client.config.client_side_validation && update_lead_request.nil?
-        fail ArgumentError, "Missing the required parameter 'update_lead_request' when calling LeadsApi.update_lead"
       end
       # resource path
       local_var_path = '/v1/leads/{leadId}/update'.sub('{leadId}', CGI.escape(lead_id.to_s))
@@ -475,7 +471,7 @@ module Reacon
       form_params = opts[:form_params] || {}
 
       # http body (model)
-      post_body = opts[:debug_body] || @api_client.object_to_http_body(update_lead_request)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'update_lead_request'])
 
       # return_type
       return_type = opts[:debug_return_type] || 'UpdateLeadResponse'
