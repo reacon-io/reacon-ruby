@@ -1,8 +1,8 @@
 {
   "formatVersion": 1,
   "family": "ruby",
-  "packageVersion": "10.0.0.beta.5",
-  "canonicalVersion": "10.0.0-beta.5",
+  "packageVersion": "10.0.0.beta.6",
+  "canonicalVersion": "10.0.0-beta.6",
   "image": "ruby@sha256:dba270af6994f64e45ee3dd2b85225a2a0d01f29c04508c7a3c7c8dbf59d2a85",
   "contractSha256": "285cce69acbf28565fcd4b1030eb0296f2588122d95ec18d31397750383b2270",
   "recordingIndexSha256": "063ea925b10d8c658ad6438e472ac62d1ffa0519b848cfa00f1a13e2d2906279",
