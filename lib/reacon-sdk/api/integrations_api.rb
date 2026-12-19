@@ -1770,27 +1770,31 @@ module Reacon
     # Link an MCP identity
     # Requires X-API-Key and a separate verified OIDC token in Authorization: Bearer. Requested scopes must be a subset of the verified token scopes. Omission uses the token scopes. Returns 503 when MCP OIDC is not configured.
     # @param team_id [String] 
+    # @param link_mcp_identity_request [LinkMcpIdentityRequest] 
     # @param [Hash] opts the optional parameters
-    # @option opts [LinkMcpIdentityRequest] :link_mcp_identity_request 
     # @return [McpIdentityResponse]
-    def link_mcp_identity(team_id, opts = {})
-      data, _status_code, _headers = link_mcp_identity_with_http_info(team_id, opts)
+    def link_mcp_identity(team_id, link_mcp_identity_request, opts = {})
+      data, _status_code, _headers = link_mcp_identity_with_http_info(team_id, link_mcp_identity_request, opts)
       data
     end
 
     # Link an MCP identity
     # Requires X-API-Key and a separate verified OIDC token in Authorization: Bearer. Requested scopes must be a subset of the verified token scopes. Omission uses the token scopes. Returns 503 when MCP OIDC is not configured.
     # @param team_id [String] 
+    # @param link_mcp_identity_request [LinkMcpIdentityRequest] 
     # @param [Hash] opts the optional parameters
-    # @option opts [LinkMcpIdentityRequest] :link_mcp_identity_request 
     # @return [Array<(McpIdentityResponse, Integer, Hash)>] McpIdentityResponse data, response status code and response headers
-    def link_mcp_identity_with_http_info(team_id, opts = {})
+    def link_mcp_identity_with_http_info(team_id, link_mcp_identity_request, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: IntegrationsApi.link_mcp_identity ...'
       end
       # verify the required parameter 'team_id' is set
       if @api_client.config.client_side_validation && team_id.nil?
         fail ArgumentError, "Missing the required parameter 'team_id' when calling IntegrationsApi.link_mcp_identity"
+      end
+      # verify the required parameter 'link_mcp_identity_request' is set
+      if @api_client.config.client_side_validation && link_mcp_identity_request.nil?
+        fail ArgumentError, "Missing the required parameter 'link_mcp_identity_request' when calling IntegrationsApi.link_mcp_identity"
       end
       # resource path
       local_var_path = '/v1/teams/{teamId}/integrations/mcp-identities'.sub('{teamId}', CGI.escape(team_id.to_s))
@@ -1812,7 +1816,7 @@ module Reacon
       form_params = opts[:form_params] || {}
 
       # http body (model)
-      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'link_mcp_identity_request'])
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(link_mcp_identity_request)
 
       # return_type
       return_type = opts[:debug_return_type] || 'McpIdentityResponse'
@@ -2182,11 +2186,11 @@ module Reacon
     # Reads rows and validates the layout without executing the capability. Also updates workflow validation state. rowLimit defaults to 20 and is bounded to 1–50.
     # @param team_id [String] 
     # @param workflow_id [String] 
+    # @param preview_sheet_workflow_request [PreviewSheetWorkflowRequest] 
     # @param [Hash] opts the optional parameters
-    # @option opts [PreviewSheetWorkflowRequest] :preview_sheet_workflow_request 
     # @return [SheetWorkflowPreview]
-    def preview_sheet_workflow(team_id, workflow_id, opts = {})
-      data, _status_code, _headers = preview_sheet_workflow_with_http_info(team_id, workflow_id, opts)
+    def preview_sheet_workflow(team_id, workflow_id, preview_sheet_workflow_request, opts = {})
+      data, _status_code, _headers = preview_sheet_workflow_with_http_info(team_id, workflow_id, preview_sheet_workflow_request, opts)
       data
     end
 
@@ -2194,10 +2198,10 @@ module Reacon
     # Reads rows and validates the layout without executing the capability. Also updates workflow validation state. rowLimit defaults to 20 and is bounded to 1–50.
     # @param team_id [String] 
     # @param workflow_id [String] 
+    # @param preview_sheet_workflow_request [PreviewSheetWorkflowRequest] 
     # @param [Hash] opts the optional parameters
-    # @option opts [PreviewSheetWorkflowRequest] :preview_sheet_workflow_request 
     # @return [Array<(SheetWorkflowPreview, Integer, Hash)>] SheetWorkflowPreview data, response status code and response headers
-    def preview_sheet_workflow_with_http_info(team_id, workflow_id, opts = {})
+    def preview_sheet_workflow_with_http_info(team_id, workflow_id, preview_sheet_workflow_request, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: IntegrationsApi.preview_sheet_workflow ...'
       end
@@ -2217,6 +2221,10 @@ module Reacon
         fail ArgumentError, 'invalid value for "workflow_id" when calling IntegrationsApi.preview_sheet_workflow, the character length must be greater than or equal to 36.'
       end
 
+      # verify the required parameter 'preview_sheet_workflow_request' is set
+      if @api_client.config.client_side_validation && preview_sheet_workflow_request.nil?
+        fail ArgumentError, "Missing the required parameter 'preview_sheet_workflow_request' when calling IntegrationsApi.preview_sheet_workflow"
+      end
       # resource path
       local_var_path = '/v1/teams/{teamId}/integrations/spreadsheet-workflows/{workflowId}/preview'.sub('{teamId}', CGI.escape(team_id.to_s)).sub('{workflowId}', CGI.escape(workflow_id.to_s))
 
@@ -2237,7 +2245,7 @@ module Reacon
       form_params = opts[:form_params] || {}
 
       # http body (model)
-      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'preview_sheet_workflow_request'])
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(preview_sheet_workflow_request)
 
       # return_type
       return_type = opts[:debug_return_type] || 'SheetWorkflowPreview'
@@ -2266,11 +2274,11 @@ module Reacon
     # Queues selected leads for provider export and returns their count. Supply a stable requestId for request identification. A 202 response acknowledges queuing; poll getIntegrationJob for completion.
     # @param team_id [String] 
     # @param connection_id [String] 
+    # @param queue_integration_lead_export_request [QueueIntegrationLeadExportRequest] 
     # @param [Hash] opts the optional parameters
-    # @option opts [QueueIntegrationLeadExportRequest] :queue_integration_lead_export_request 
     # @return [IntegrationLeadExportResponse]
-    def queue_integration_lead_export(team_id, connection_id, opts = {})
-      data, _status_code, _headers = queue_integration_lead_export_with_http_info(team_id, connection_id, opts)
+    def queue_integration_lead_export(team_id, connection_id, queue_integration_lead_export_request, opts = {})
+      data, _status_code, _headers = queue_integration_lead_export_with_http_info(team_id, connection_id, queue_integration_lead_export_request, opts)
       data
     end
 
@@ -2278,10 +2286,10 @@ module Reacon
     # Queues selected leads for provider export and returns their count. Supply a stable requestId for request identification. A 202 response acknowledges queuing; poll getIntegrationJob for completion.
     # @param team_id [String] 
     # @param connection_id [String] 
+    # @param queue_integration_lead_export_request [QueueIntegrationLeadExportRequest] 
     # @param [Hash] opts the optional parameters
-    # @option opts [QueueIntegrationLeadExportRequest] :queue_integration_lead_export_request 
     # @return [Array<(IntegrationLeadExportResponse, Integer, Hash)>] IntegrationLeadExportResponse data, response status code and response headers
-    def queue_integration_lead_export_with_http_info(team_id, connection_id, opts = {})
+    def queue_integration_lead_export_with_http_info(team_id, connection_id, queue_integration_lead_export_request, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: IntegrationsApi.queue_integration_lead_export ...'
       end
@@ -2313,7 +2321,7 @@ module Reacon
       form_params = opts[:form_params] || {}
 
       # http body (model)
-      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'queue_integration_lead_export_request'])
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(queue_integration_lead_export_request)
 
       # return_type
       return_type = opts[:debug_return_type] || 'IntegrationLeadExportResponse'
@@ -2342,11 +2350,11 @@ module Reacon
     # Queues a provider test notification and returns 202. Poll getIntegrationJob for completion. This can send a message to the configured destination.
     # @param team_id [String] 
     # @param connection_id [String] 
+    # @param queue_notification_test_request [QueueNotificationTestRequest] 
     # @param [Hash] opts the optional parameters
-    # @option opts [QueueNotificationTestRequest] :queue_notification_test_request 
     # @return [QueuedIntegrationJobResponse]
-    def queue_notification_test(team_id, connection_id, opts = {})
-      data, _status_code, _headers = queue_notification_test_with_http_info(team_id, connection_id, opts)
+    def queue_notification_test(team_id, connection_id, queue_notification_test_request, opts = {})
+      data, _status_code, _headers = queue_notification_test_with_http_info(team_id, connection_id, queue_notification_test_request, opts)
       data
     end
 
@@ -2354,10 +2362,10 @@ module Reacon
     # Queues a provider test notification and returns 202. Poll getIntegrationJob for completion. This can send a message to the configured destination.
     # @param team_id [String] 
     # @param connection_id [String] 
+    # @param queue_notification_test_request [QueueNotificationTestRequest] 
     # @param [Hash] opts the optional parameters
-    # @option opts [QueueNotificationTestRequest] :queue_notification_test_request 
     # @return [Array<(QueuedIntegrationJobResponse, Integer, Hash)>] QueuedIntegrationJobResponse data, response status code and response headers
-    def queue_notification_test_with_http_info(team_id, connection_id, opts = {})
+    def queue_notification_test_with_http_info(team_id, connection_id, queue_notification_test_request, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: IntegrationsApi.queue_notification_test ...'
       end
@@ -2368,6 +2376,10 @@ module Reacon
       # verify the required parameter 'connection_id' is set
       if @api_client.config.client_side_validation && connection_id.nil?
         fail ArgumentError, "Missing the required parameter 'connection_id' when calling IntegrationsApi.queue_notification_test"
+      end
+      # verify the required parameter 'queue_notification_test_request' is set
+      if @api_client.config.client_side_validation && queue_notification_test_request.nil?
+        fail ArgumentError, "Missing the required parameter 'queue_notification_test_request' when calling IntegrationsApi.queue_notification_test"
       end
       # resource path
       local_var_path = '/v1/teams/{teamId}/integrations/connections/{connectionId}/notification-test'.sub('{teamId}', CGI.escape(team_id.to_s)).sub('{connectionId}', CGI.escape(connection_id.to_s))
@@ -2389,7 +2401,7 @@ module Reacon
       form_params = opts[:form_params] || {}
 
       # http body (model)
-      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'queue_notification_test_request'])
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(queue_notification_test_request)
 
       # return_type
       return_type = opts[:debug_return_type] || 'QueuedIntegrationJobResponse'
@@ -2578,11 +2590,11 @@ module Reacon
     # Queues writeback and returns 202, not completion. Supply a stable requestId to identify this workflow revision and request; omission creates a new request ID. Poll getIntegrationJob for completion.
     # @param team_id [String] 
     # @param workflow_id [String] 
+    # @param run_sheet_workflow_request [RunSheetWorkflowRequest] 
     # @param [Hash] opts the optional parameters
-    # @option opts [RunSheetWorkflowRequest] :run_sheet_workflow_request 
     # @return [QueuedIntegrationJobResponse]
-    def run_sheet_workflow(team_id, workflow_id, opts = {})
-      data, _status_code, _headers = run_sheet_workflow_with_http_info(team_id, workflow_id, opts)
+    def run_sheet_workflow(team_id, workflow_id, run_sheet_workflow_request, opts = {})
+      data, _status_code, _headers = run_sheet_workflow_with_http_info(team_id, workflow_id, run_sheet_workflow_request, opts)
       data
     end
 
@@ -2590,10 +2602,10 @@ module Reacon
     # Queues writeback and returns 202, not completion. Supply a stable requestId to identify this workflow revision and request; omission creates a new request ID. Poll getIntegrationJob for completion.
     # @param team_id [String] 
     # @param workflow_id [String] 
+    # @param run_sheet_workflow_request [RunSheetWorkflowRequest] 
     # @param [Hash] opts the optional parameters
-    # @option opts [RunSheetWorkflowRequest] :run_sheet_workflow_request 
     # @return [Array<(QueuedIntegrationJobResponse, Integer, Hash)>] QueuedIntegrationJobResponse data, response status code and response headers
-    def run_sheet_workflow_with_http_info(team_id, workflow_id, opts = {})
+    def run_sheet_workflow_with_http_info(team_id, workflow_id, run_sheet_workflow_request, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: IntegrationsApi.run_sheet_workflow ...'
       end
@@ -2613,6 +2625,10 @@ module Reacon
         fail ArgumentError, 'invalid value for "workflow_id" when calling IntegrationsApi.run_sheet_workflow, the character length must be greater than or equal to 36.'
       end
 
+      # verify the required parameter 'run_sheet_workflow_request' is set
+      if @api_client.config.client_side_validation && run_sheet_workflow_request.nil?
+        fail ArgumentError, "Missing the required parameter 'run_sheet_workflow_request' when calling IntegrationsApi.run_sheet_workflow"
+      end
       # resource path
       local_var_path = '/v1/teams/{teamId}/integrations/spreadsheet-workflows/{workflowId}/run'.sub('{teamId}', CGI.escape(team_id.to_s)).sub('{workflowId}', CGI.escape(workflow_id.to_s))
 
@@ -2633,7 +2649,7 @@ module Reacon
       form_params = opts[:form_params] || {}
 
       # http body (model)
-      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'run_sheet_workflow_request'])
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(run_sheet_workflow_request)
 
       # return_type
       return_type = opts[:debug_return_type] || 'QueuedIntegrationJobResponse'
@@ -2735,27 +2751,31 @@ module Reacon
     # Start Attio authorization
     # Creates an authorization transaction and returns its URL and expiry. Complete consent in a browser.
     # @param team_id [String] 
+    # @param start_attio_o_auth_request [StartAttioOAuthRequest] 
     # @param [Hash] opts the optional parameters
-    # @option opts [StartAttioOAuthRequest] :start_attio_o_auth_request 
     # @return [IntegrationOAuthStartResponse]
-    def start_attio_o_auth(team_id, opts = {})
-      data, _status_code, _headers = start_attio_o_auth_with_http_info(team_id, opts)
+    def start_attio_o_auth(team_id, start_attio_o_auth_request, opts = {})
+      data, _status_code, _headers = start_attio_o_auth_with_http_info(team_id, start_attio_o_auth_request, opts)
       data
     end
 
     # Start Attio authorization
     # Creates an authorization transaction and returns its URL and expiry. Complete consent in a browser.
     # @param team_id [String] 
+    # @param start_attio_o_auth_request [StartAttioOAuthRequest] 
     # @param [Hash] opts the optional parameters
-    # @option opts [StartAttioOAuthRequest] :start_attio_o_auth_request 
     # @return [Array<(IntegrationOAuthStartResponse, Integer, Hash)>] IntegrationOAuthStartResponse data, response status code and response headers
-    def start_attio_o_auth_with_http_info(team_id, opts = {})
+    def start_attio_o_auth_with_http_info(team_id, start_attio_o_auth_request, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: IntegrationsApi.start_attio_o_auth ...'
       end
       # verify the required parameter 'team_id' is set
       if @api_client.config.client_side_validation && team_id.nil?
         fail ArgumentError, "Missing the required parameter 'team_id' when calling IntegrationsApi.start_attio_o_auth"
+      end
+      # verify the required parameter 'start_attio_o_auth_request' is set
+      if @api_client.config.client_side_validation && start_attio_o_auth_request.nil?
+        fail ArgumentError, "Missing the required parameter 'start_attio_o_auth_request' when calling IntegrationsApi.start_attio_o_auth"
       end
       # resource path
       local_var_path = '/v1/teams/{teamId}/integrations/attio/oauth/start'.sub('{teamId}', CGI.escape(team_id.to_s))
@@ -2777,7 +2797,7 @@ module Reacon
       form_params = opts[:form_params] || {}
 
       # http body (model)
-      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'start_attio_o_auth_request'])
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(start_attio_o_auth_request)
 
       # return_type
       return_type = opts[:debug_return_type] || 'IntegrationOAuthStartResponse'
@@ -2805,27 +2825,31 @@ module Reacon
     # Start Google Sheets authorization
     # Creates a short-lived authorization transaction. Open authorizationUrl in a browser to complete provider consent before using the resulting connection.
     # @param team_id [String] 
+    # @param start_google_sheets_o_auth_request [StartGoogleSheetsOAuthRequest] 
     # @param [Hash] opts the optional parameters
-    # @option opts [StartGoogleSheetsOAuthRequest] :start_google_sheets_o_auth_request 
     # @return [IntegrationOAuthStartResponse]
-    def start_google_sheets_o_auth(team_id, opts = {})
-      data, _status_code, _headers = start_google_sheets_o_auth_with_http_info(team_id, opts)
+    def start_google_sheets_o_auth(team_id, start_google_sheets_o_auth_request, opts = {})
+      data, _status_code, _headers = start_google_sheets_o_auth_with_http_info(team_id, start_google_sheets_o_auth_request, opts)
       data
     end
 
     # Start Google Sheets authorization
     # Creates a short-lived authorization transaction. Open authorizationUrl in a browser to complete provider consent before using the resulting connection.
     # @param team_id [String] 
+    # @param start_google_sheets_o_auth_request [StartGoogleSheetsOAuthRequest] 
     # @param [Hash] opts the optional parameters
-    # @option opts [StartGoogleSheetsOAuthRequest] :start_google_sheets_o_auth_request 
     # @return [Array<(IntegrationOAuthStartResponse, Integer, Hash)>] IntegrationOAuthStartResponse data, response status code and response headers
-    def start_google_sheets_o_auth_with_http_info(team_id, opts = {})
+    def start_google_sheets_o_auth_with_http_info(team_id, start_google_sheets_o_auth_request, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: IntegrationsApi.start_google_sheets_o_auth ...'
       end
       # verify the required parameter 'team_id' is set
       if @api_client.config.client_side_validation && team_id.nil?
         fail ArgumentError, "Missing the required parameter 'team_id' when calling IntegrationsApi.start_google_sheets_o_auth"
+      end
+      # verify the required parameter 'start_google_sheets_o_auth_request' is set
+      if @api_client.config.client_side_validation && start_google_sheets_o_auth_request.nil?
+        fail ArgumentError, "Missing the required parameter 'start_google_sheets_o_auth_request' when calling IntegrationsApi.start_google_sheets_o_auth"
       end
       # resource path
       local_var_path = '/v1/teams/{teamId}/integrations/google-sheets/oauth/start'.sub('{teamId}', CGI.escape(team_id.to_s))
@@ -2847,7 +2871,7 @@ module Reacon
       form_params = opts[:form_params] || {}
 
       # http body (model)
-      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'start_google_sheets_o_auth_request'])
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(start_google_sheets_o_auth_request)
 
       # return_type
       return_type = opts[:debug_return_type] || 'IntegrationOAuthStartResponse'
@@ -2876,11 +2900,11 @@ module Reacon
     # Starts authorization for the supported provider. Complete consent at authorizationUrl before configuring the connection. Provider-specific authorizationServer and resourceUrl inputs are validated by the server.
     # @param team_id [String] 
     # @param provider [String] 
+    # @param start_integration_o_auth_request [StartIntegrationOAuthRequest] 
     # @param [Hash] opts the optional parameters
-    # @option opts [StartIntegrationOAuthRequest] :start_integration_o_auth_request 
     # @return [IntegrationOAuthStartResponse]
-    def start_integration_o_auth(team_id, provider, opts = {})
-      data, _status_code, _headers = start_integration_o_auth_with_http_info(team_id, provider, opts)
+    def start_integration_o_auth(team_id, provider, start_integration_o_auth_request, opts = {})
+      data, _status_code, _headers = start_integration_o_auth_with_http_info(team_id, provider, start_integration_o_auth_request, opts)
       data
     end
 
@@ -2888,10 +2912,10 @@ module Reacon
     # Starts authorization for the supported provider. Complete consent at authorizationUrl before configuring the connection. Provider-specific authorizationServer and resourceUrl inputs are validated by the server.
     # @param team_id [String] 
     # @param provider [String] 
+    # @param start_integration_o_auth_request [StartIntegrationOAuthRequest] 
     # @param [Hash] opts the optional parameters
-    # @option opts [StartIntegrationOAuthRequest] :start_integration_o_auth_request 
     # @return [Array<(IntegrationOAuthStartResponse, Integer, Hash)>] IntegrationOAuthStartResponse data, response status code and response headers
-    def start_integration_o_auth_with_http_info(team_id, provider, opts = {})
+    def start_integration_o_auth_with_http_info(team_id, provider, start_integration_o_auth_request, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: IntegrationsApi.start_integration_o_auth ...'
       end
@@ -2907,6 +2931,10 @@ module Reacon
       allowable_values = ["microsoft_excel", "airtable", "salesforce", "hubspot", "pipedrive", "zoho", "close", "dynamics", "copper", "notion", "slack", "webflow", "typeform"]
       if @api_client.config.client_side_validation && !allowable_values.include?(provider)
         fail ArgumentError, "invalid value for \"provider\", must be one of #{allowable_values}"
+      end
+      # verify the required parameter 'start_integration_o_auth_request' is set
+      if @api_client.config.client_side_validation && start_integration_o_auth_request.nil?
+        fail ArgumentError, "Missing the required parameter 'start_integration_o_auth_request' when calling IntegrationsApi.start_integration_o_auth"
       end
       # resource path
       local_var_path = '/v1/teams/{teamId}/integrations/{provider}/oauth/start'.sub('{teamId}', CGI.escape(team_id.to_s)).sub('{provider}', CGI.escape(provider.to_s))
@@ -2928,7 +2956,7 @@ module Reacon
       form_params = opts[:form_params] || {}
 
       # http body (model)
-      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'start_integration_o_auth_request'])
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(start_integration_o_auth_request)
 
       # return_type
       return_type = opts[:debug_return_type] || 'IntegrationOAuthStartResponse'
