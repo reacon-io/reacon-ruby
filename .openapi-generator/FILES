@@ -284,6 +284,8 @@ lib/reacon-sdk/models/mail_get_tracking_domain_response200_domain.rb
 lib/reacon-sdk/models/mail_get_webhooks_response200.rb
 lib/reacon-sdk/models/mail_get_webhooks_response200_subscriptions_inner.rb
 lib/reacon-sdk/models/mail_imap_cursor.rb
+lib/reacon-sdk/models/mail_imap_skipped_messages.rb
+lib/reacon-sdk/models/mail_imap_skipped_messages_recent_inner.rb
 lib/reacon-sdk/models/mail_inbox_message_record.rb
 lib/reacon-sdk/models/mail_mail_address.rb
 lib/reacon-sdk/models/mail_mail_attachment_reference.rb

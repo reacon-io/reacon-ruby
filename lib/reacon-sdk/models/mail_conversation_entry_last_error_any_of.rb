@@ -23,6 +23,9 @@ module Reacon
 
     attr_accessor :retry_after_ms
 
+    # `sender`: the sending account (sign-in, permission, provider rate limit) or our own lookup of it failed, nothing about this message or its recipient. The engine keeps the message waiting and never spends one of its attempts on it. Not stored with the message.
+    attr_accessor :scope
+
     class EnumAttributeValidator
       attr_reader :datatype
       attr_reader :allowable_values
@@ -51,7 +54,8 @@ module Reacon
         :'code' => :'code',
         :'message' => :'message',
         :'outcome' => :'outcome',
-        :'retry_after_ms' => :'retryAfterMs'
+        :'retry_after_ms' => :'retryAfterMs',
+        :'scope' => :'scope'
       }
     end
 
@@ -71,7 +75,8 @@ module Reacon
         :'code' => :'String',
         :'message' => :'String',
         :'outcome' => :'String',
-        :'retry_after_ms' => :'Float'
+        :'retry_after_ms' => :'Float',
+        :'scope' => :'String'
       }
     end
 
@@ -118,6 +123,10 @@ module Reacon
       if attributes.key?(:'retry_after_ms')
         self.retry_after_ms = attributes[:'retry_after_ms']
       end
+
+      if attributes.key?(:'scope')
+        self.scope = attributes[:'scope']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -149,6 +158,8 @@ module Reacon
       return false if @outcome.nil?
       outcome_validator = EnumAttributeValidator.new('String', ["temporary_failure"])
       return false unless outcome_validator.valid?(@outcome)
+      scope_validator = EnumAttributeValidator.new('String', ["sender"])
+      return false unless scope_validator.valid?(@scope)
       true
     end
 
@@ -182,6 +193,16 @@ module Reacon
       @outcome = outcome
     end
 
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] scope Object to be assigned
+    def scope=(scope)
+      validator = EnumAttributeValidator.new('String', ["sender"])
+      unless validator.valid?(scope)
+        fail ArgumentError, "invalid value for \"scope\", must be one of #{validator.allowable_values}."
+      end
+      @scope = scope
+    end
+
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(o)
@@ -190,7 +211,8 @@ module Reacon
           code == o.code &&
           message == o.message &&
           outcome == o.outcome &&
-          retry_after_ms == o.retry_after_ms
+          retry_after_ms == o.retry_after_ms &&
+          scope == o.scope
     end
 
     # @see the `==` method
@@ -202,7 +224,7 @@ module Reacon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [code, message, outcome, retry_after_ms].hash
+      [code, message, outcome, retry_after_ms, scope].hash
     end
 
     # Builds the object from hash
