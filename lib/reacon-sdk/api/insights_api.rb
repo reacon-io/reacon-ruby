@@ -20,7 +20,7 @@ module Reacon
       @api_client = api_client
     end
     # Extract insights associated with an email
-    # Extracts page mentions and platform findings. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes extraction work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
+    # Costs 1 credit, the price of a reveal: once per team, email and calendar month (UTC), and nothing when your team already revealed or opened the email this month. It works for any address, known to us or not. A search that fails as a whole costs nothing. Without credits the answer is 402; if they run out while a stream runs, it ends with an error event. Extracts page mentions and platform findings. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes extraction work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
     # @param email [String] 
     # @param [Hash] opts the optional parameters
     # @return [InsightsResponse]
@@ -30,7 +30,7 @@ module Reacon
     end
 
     # Extract insights associated with an email
-    # Extracts page mentions and platform findings. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes extraction work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
+    # Costs 1 credit, the price of a reveal: once per team, email and calendar month (UTC), and nothing when your team already revealed or opened the email this month. It works for any address, known to us or not. A search that fails as a whole costs nothing. Without credits the answer is 402; if they run out while a stream runs, it ends with an error event. Extracts page mentions and platform findings. JSON returns the aggregate. Accept: text/event-stream selects events discriminated by kind; final carries response and error is terminal. mention_error is an item failure and does not terminate the stream. This executes extraction work despite using GET; do not retry or reconnect automatically. Stream disconnection does not imply that backend work has been cancelled.
     # @param email [String] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(InsightsResponse, Integer, Hash)>] InsightsResponse data, response status code and response headers

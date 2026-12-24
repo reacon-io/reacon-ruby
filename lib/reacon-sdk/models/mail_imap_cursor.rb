@@ -19,6 +19,8 @@ module Reacon
 
     attr_accessor :mailbox_path
 
+    attr_accessor :skipped
+
     attr_accessor :uid_validity
 
     # Attribute mapping from ruby-style variable name to JSON key.
@@ -26,6 +28,7 @@ module Reacon
       {
         :'last_uid' => :'lastUid',
         :'mailbox_path' => :'mailboxPath',
+        :'skipped' => :'skipped',
         :'uid_validity' => :'uidValidity'
       }
     end
@@ -45,6 +48,7 @@ module Reacon
       {
         :'last_uid' => :'Float',
         :'mailbox_path' => :'String',
+        :'skipped' => :'MailImapSkippedMessages',
         :'uid_validity' => :'String'
       }
     end
@@ -81,6 +85,10 @@ module Reacon
         self.mailbox_path = attributes[:'mailbox_path']
       else
         self.mailbox_path = nil
+      end
+
+      if attributes.key?(:'skipped')
+        self.skipped = attributes[:'skipped']
       end
 
       if attributes.key?(:'uid_validity')
@@ -157,6 +165,7 @@ module Reacon
       self.class == o.class &&
           last_uid == o.last_uid &&
           mailbox_path == o.mailbox_path &&
+          skipped == o.skipped &&
           uid_validity == o.uid_validity
     end
 
@@ -169,7 +178,7 @@ module Reacon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [last_uid, mailbox_path, uid_validity].hash
+      [last_uid, mailbox_path, skipped, uid_validity].hash
     end
 
     # Builds the object from hash
