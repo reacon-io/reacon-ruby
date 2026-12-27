@@ -15,7 +15,7 @@ require 'time'
 
 module Reacon
   class EmailRevealResponse < ApiModelBase
-    # No longer returned, removed in the next release. Use listEmailMentions.
+    # Always an empty list. Use listEmailMentions for the sources.
     attr_accessor :mentions
 
     attr_accessor :profile
@@ -41,7 +41,7 @@ module Reacon
     # Attribute type mapping.
     def self.openapi_types
       {
-        :'mentions' => :'Array<EmailRevealResponseMentionsInner>',
+        :'mentions' => :'Array<EmailPageResultsInnerSourcesInner>',
         :'profile' => :'EmailRevealResponseProfile'
       }
     end
@@ -72,6 +72,8 @@ module Reacon
         if (value = attributes[:'mentions']).is_a?(Array)
           self.mentions = value
         end
+      else
+        self.mentions = nil
       end
 
       if attributes.key?(:'profile')
@@ -86,6 +88,10 @@ module Reacon
     def list_invalid_properties
       warn '[DEPRECATED] the `list_invalid_properties` method is obsolete'
       invalid_properties = Array.new
+      if @mentions.nil?
+        invalid_properties.push('invalid value for "mentions", mentions cannot be nil.')
+      end
+
       if @profile.nil?
         invalid_properties.push('invalid value for "profile", profile cannot be nil.')
       end
@@ -97,8 +103,19 @@ module Reacon
     # @return true if the model is valid
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
+      return false if @mentions.nil?
       return false if @profile.nil?
       true
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] mentions Value to be assigned
+    def mentions=(mentions)
+      if mentions.nil?
+        fail ArgumentError, 'mentions cannot be nil'
+      end
+
+      @mentions = mentions
     end
 
     # Custom attribute writer method with validation

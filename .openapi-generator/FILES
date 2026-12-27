@@ -98,8 +98,8 @@ lib/reacon-sdk/models/email_not_found_error.rb
 lib/reacon-sdk/models/email_not_found_error_error.rb
 lib/reacon-sdk/models/email_page.rb
 lib/reacon-sdk/models/email_page_results_inner.rb
+lib/reacon-sdk/models/email_page_results_inner_sources_inner.rb
 lib/reacon-sdk/models/email_reveal_response.rb
-lib/reacon-sdk/models/email_reveal_response_mentions_inner.rb
 lib/reacon-sdk/models/email_reveal_response_profile.rb
 lib/reacon-sdk/models/error_response.rb
 lib/reacon-sdk/models/excel_workbook_inspection_response.rb
@@ -143,7 +143,6 @@ lib/reacon-sdk/models/insight_role.rb
 lib/reacon-sdk/models/insight_social_profile.rb
 lib/reacon-sdk/models/insight_source.rb
 lib/reacon-sdk/models/insight_started_event.rb
-lib/reacon-sdk/models/insights_required_error.rb
 lib/reacon-sdk/models/insights_response.rb
 lib/reacon-sdk/models/inspect_coda_table_request.rb
 lib/reacon-sdk/models/inspect_excel_workbook_request.rb
