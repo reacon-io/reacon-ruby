@@ -21,6 +21,8 @@ module Reacon
 
     attr_accessor :error
 
+    attr_accessor :excerpt
+
     attr_accessor :first_seen
 
     attr_accessor :insight
@@ -37,6 +39,7 @@ module Reacon
         :'domain' => :'domain',
         :'email_moved' => :'emailMoved',
         :'error' => :'error',
+        :'excerpt' => :'excerpt',
         :'first_seen' => :'firstSeen',
         :'insight' => :'insight',
         :'last_seen' => :'lastSeen',
@@ -61,6 +64,7 @@ module Reacon
         :'domain' => :'String',
         :'email_moved' => :'Boolean',
         :'error' => :'String',
+        :'excerpt' => :'String',
         :'first_seen' => :'String',
         :'insight' => :'PersonInsight',
         :'last_seen' => :'String',
@@ -105,6 +109,10 @@ module Reacon
 
       if attributes.key?(:'error')
         self.error = attributes[:'error']
+      end
+
+      if attributes.key?(:'excerpt')
+        self.excerpt = attributes[:'excerpt']
       end
 
       if attributes.key?(:'first_seen')
@@ -249,6 +257,7 @@ module Reacon
           domain == o.domain &&
           email_moved == o.email_moved &&
           error == o.error &&
+          excerpt == o.excerpt &&
           first_seen == o.first_seen &&
           insight == o.insight &&
           last_seen == o.last_seen &&
@@ -265,7 +274,7 @@ module Reacon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [domain, email_moved, error, first_seen, insight, last_seen, source_type, source_url].hash
+      [domain, email_moved, error, excerpt, first_seen, insight, last_seen, source_type, source_url].hash
     end
 
     # Builds the object from hash
