@@ -15,6 +15,8 @@ require 'time'
 
 module Reacon
   class EmailRevealResponseProfile < ApiModelBase
+    attr_accessor :active_sources
+
     attr_accessor :category
 
     attr_accessor :created_at
@@ -49,6 +51,7 @@ module Reacon
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
+        :'active_sources' => :'active_sources',
         :'category' => :'category',
         :'created_at' => :'created_at',
         :'domain' => :'domain',
@@ -80,6 +83,7 @@ module Reacon
     # Attribute type mapping.
     def self.openapi_types
       {
+        :'active_sources' => :'Integer',
         :'category' => :'String',
         :'created_at' => :'String',
         :'domain' => :'String',
@@ -101,6 +105,7 @@ module Reacon
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'active_sources',
         :'category',
         :'first_name',
         :'full_name',
@@ -125,6 +130,10 @@ module Reacon
         end
         h[k.to_sym] = v
       }
+
+      if attributes.key?(:'active_sources')
+        self.active_sources = attributes[:'active_sources']
+      end
 
       if attributes.key?(:'category')
         self.category = attributes[:'category']
@@ -326,6 +335,7 @@ module Reacon
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          active_sources == o.active_sources &&
           category == o.category &&
           created_at == o.created_at &&
           domain == o.domain &&
@@ -352,7 +362,7 @@ module Reacon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [category, created_at, domain, email, first_name, first_seen, full_name, id, last_name, last_seen, linkedin, position, score, status, updated_at].hash
+      [active_sources, category, created_at, domain, email, first_name, first_seen, full_name, id, last_name, last_seen, linkedin, position, score, status, updated_at].hash
     end
 
     # Builds the object from hash

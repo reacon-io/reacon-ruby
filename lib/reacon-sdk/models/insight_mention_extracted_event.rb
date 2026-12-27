@@ -21,10 +21,16 @@ module Reacon
 
     attr_accessor :email_moved
 
+    attr_accessor :excerpt
+
+    attr_accessor :first_seen
+
     attr_accessor :index
 
     # Known values: mention_extracted. Clients preserve future values.
     attr_accessor :kind
+
+    attr_accessor :last_seen
 
     attr_accessor :source_type
 
@@ -38,8 +44,11 @@ module Reacon
         :'domain' => :'domain',
         :'email' => :'email',
         :'email_moved' => :'emailMoved',
+        :'excerpt' => :'excerpt',
+        :'first_seen' => :'firstSeen',
         :'index' => :'index',
         :'kind' => :'kind',
+        :'last_seen' => :'lastSeen',
         :'source_type' => :'sourceType',
         :'source_url' => :'sourceUrl',
         :'total' => :'total'
@@ -62,8 +71,11 @@ module Reacon
         :'domain' => :'String',
         :'email' => :'String',
         :'email_moved' => :'Boolean',
+        :'excerpt' => :'String',
+        :'first_seen' => :'String',
         :'index' => :'Integer',
         :'kind' => :'String',
+        :'last_seen' => :'String',
         :'source_type' => :'String',
         :'source_url' => :'String',
         :'total' => :'Integer'
@@ -110,6 +122,16 @@ module Reacon
         self.email_moved = nil
       end
 
+      if attributes.key?(:'excerpt')
+        self.excerpt = attributes[:'excerpt']
+      end
+
+      if attributes.key?(:'first_seen')
+        self.first_seen = attributes[:'first_seen']
+      else
+        self.first_seen = nil
+      end
+
       if attributes.key?(:'index')
         self.index = attributes[:'index']
       else
@@ -120,6 +142,12 @@ module Reacon
         self.kind = attributes[:'kind']
       else
         self.kind = nil
+      end
+
+      if attributes.key?(:'last_seen')
+        self.last_seen = attributes[:'last_seen']
+      else
+        self.last_seen = nil
       end
 
       if attributes.key?(:'source_type')
@@ -158,12 +186,20 @@ module Reacon
         invalid_properties.push('invalid value for "email_moved", email_moved cannot be nil.')
       end
 
+      if @first_seen.nil?
+        invalid_properties.push('invalid value for "first_seen", first_seen cannot be nil.')
+      end
+
       if @index.nil?
         invalid_properties.push('invalid value for "index", index cannot be nil.')
       end
 
       if @kind.nil?
         invalid_properties.push('invalid value for "kind", kind cannot be nil.')
+      end
+
+      if @last_seen.nil?
+        invalid_properties.push('invalid value for "last_seen", last_seen cannot be nil.')
       end
 
       if @source_type.nil?
@@ -188,8 +224,10 @@ module Reacon
       return false if @domain.nil?
       return false if @email.nil?
       return false if @email_moved.nil?
+      return false if @first_seen.nil?
       return false if @index.nil?
       return false if @kind.nil?
+      return false if @last_seen.nil?
       return false if @source_type.nil?
       return false if @source_url.nil?
       return false if @total.nil?
@@ -227,6 +265,16 @@ module Reacon
     end
 
     # Custom attribute writer method with validation
+    # @param [Object] first_seen Value to be assigned
+    def first_seen=(first_seen)
+      if first_seen.nil?
+        fail ArgumentError, 'first_seen cannot be nil'
+      end
+
+      @first_seen = first_seen
+    end
+
+    # Custom attribute writer method with validation
     # @param [Object] index Value to be assigned
     def index=(index)
       if index.nil?
@@ -244,6 +292,16 @@ module Reacon
       end
 
       @kind = kind
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] last_seen Value to be assigned
+    def last_seen=(last_seen)
+      if last_seen.nil?
+        fail ArgumentError, 'last_seen cannot be nil'
+      end
+
+      @last_seen = last_seen
     end
 
     # Custom attribute writer method with validation
@@ -284,8 +342,11 @@ module Reacon
           domain == o.domain &&
           email == o.email &&
           email_moved == o.email_moved &&
+          excerpt == o.excerpt &&
+          first_seen == o.first_seen &&
           index == o.index &&
           kind == o.kind &&
+          last_seen == o.last_seen &&
           source_type == o.source_type &&
           source_url == o.source_url &&
           total == o.total
@@ -300,7 +361,7 @@ module Reacon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [domain, email, email_moved, index, kind, source_type, source_url, total].hash
+      [domain, email, email_moved, excerpt, first_seen, index, kind, last_seen, source_type, source_url, total].hash
     end
 
     # Builds the object from hash

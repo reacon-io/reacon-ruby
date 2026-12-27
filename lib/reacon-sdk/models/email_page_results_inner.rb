@@ -15,6 +15,8 @@ require 'time'
 
 module Reacon
   class EmailPageResultsInner < ApiModelBase
+    attr_accessor :active_sources
+
     attr_accessor :category
 
     attr_accessor :created_at
@@ -43,10 +45,6 @@ module Reacon
 
     attr_accessor :score
 
-    attr_accessor :sources
-
-    attr_accessor :sources_next_cursor
-
     # Known values: VALID, CATCHALL, UNKNOWN, INVALID. Clients preserve future values.
     attr_accessor :status
 
@@ -55,6 +53,7 @@ module Reacon
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
+        :'active_sources' => :'active_sources',
         :'category' => :'category',
         :'created_at' => :'created_at',
         :'domain' => :'domain',
@@ -69,8 +68,6 @@ module Reacon
         :'position' => :'position',
         :'revealed' => :'revealed',
         :'score' => :'score',
-        :'sources' => :'sources',
-        :'sources_next_cursor' => :'sourcesNextCursor',
         :'status' => :'status',
         :'updated_at' => :'updated_at'
       }
@@ -89,6 +86,7 @@ module Reacon
     # Attribute type mapping.
     def self.openapi_types
       {
+        :'active_sources' => :'Integer',
         :'category' => :'String',
         :'created_at' => :'String',
         :'domain' => :'String',
@@ -103,8 +101,6 @@ module Reacon
         :'position' => :'String',
         :'revealed' => :'Boolean',
         :'score' => :'Float',
-        :'sources' => :'Array<EmailPageResultsInnerSourcesInner>',
-        :'sources_next_cursor' => :'String',
         :'status' => :'String',
         :'updated_at' => :'String'
       }
@@ -113,6 +109,7 @@ module Reacon
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'active_sources',
         :'category',
         :'email',
         :'first_name',
@@ -120,7 +117,6 @@ module Reacon
         :'last_name',
         :'linkedin',
         :'position',
-        :'sources_next_cursor',
       ])
     end
 
@@ -139,6 +135,10 @@ module Reacon
         end
         h[k.to_sym] = v
       }
+
+      if attributes.key?(:'active_sources')
+        self.active_sources = attributes[:'active_sources']
+      end
 
       if attributes.key?(:'category')
         self.category = attributes[:'category']
@@ -208,16 +208,6 @@ module Reacon
         self.score = attributes[:'score']
       else
         self.score = nil
-      end
-
-      if attributes.key?(:'sources')
-        if (value = attributes[:'sources']).is_a?(Array)
-          self.sources = value
-        end
-      end
-
-      if attributes.key?(:'sources_next_cursor')
-        self.sources_next_cursor = attributes[:'sources_next_cursor']
       end
 
       if attributes.key?(:'status')
@@ -388,6 +378,7 @@ module Reacon
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          active_sources == o.active_sources &&
           category == o.category &&
           created_at == o.created_at &&
           domain == o.domain &&
@@ -402,8 +393,6 @@ module Reacon
           position == o.position &&
           revealed == o.revealed &&
           score == o.score &&
-          sources == o.sources &&
-          sources_next_cursor == o.sources_next_cursor &&
           status == o.status &&
           updated_at == o.updated_at
     end
@@ -417,7 +406,7 @@ module Reacon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [category, created_at, domain, email, first_name, first_seen, full_name, id, last_name, last_seen, linkedin, position, revealed, score, sources, sources_next_cursor, status, updated_at].hash
+      [active_sources, category, created_at, domain, email, first_name, first_seen, full_name, id, last_name, last_seen, linkedin, position, revealed, score, status, updated_at].hash
     end
 
     # Builds the object from hash
