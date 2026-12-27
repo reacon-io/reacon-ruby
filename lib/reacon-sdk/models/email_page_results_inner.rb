@@ -45,6 +45,12 @@ module Reacon
 
     attr_accessor :score
 
+    # Always an empty list. Use listEmailMentions for the sources.
+    attr_accessor :sources
+
+    # Always null.
+    attr_accessor :sources_next_cursor
+
     # Known values: VALID, CATCHALL, UNKNOWN, INVALID. Clients preserve future values.
     attr_accessor :status
 
@@ -68,6 +74,8 @@ module Reacon
         :'position' => :'position',
         :'revealed' => :'revealed',
         :'score' => :'score',
+        :'sources' => :'sources',
+        :'sources_next_cursor' => :'sourcesNextCursor',
         :'status' => :'status',
         :'updated_at' => :'updated_at'
       }
@@ -101,6 +109,8 @@ module Reacon
         :'position' => :'String',
         :'revealed' => :'Boolean',
         :'score' => :'Float',
+        :'sources' => :'Array<EmailPageResultsInnerSourcesInner>',
+        :'sources_next_cursor' => :'String',
         :'status' => :'String',
         :'updated_at' => :'String'
       }
@@ -117,6 +127,7 @@ module Reacon
         :'last_name',
         :'linkedin',
         :'position',
+        :'sources_next_cursor',
       ])
     end
 
@@ -208,6 +219,16 @@ module Reacon
         self.score = attributes[:'score']
       else
         self.score = nil
+      end
+
+      if attributes.key?(:'sources')
+        if (value = attributes[:'sources']).is_a?(Array)
+          self.sources = value
+        end
+      end
+
+      if attributes.key?(:'sources_next_cursor')
+        self.sources_next_cursor = attributes[:'sources_next_cursor']
       end
 
       if attributes.key?(:'status')
@@ -393,6 +414,8 @@ module Reacon
           position == o.position &&
           revealed == o.revealed &&
           score == o.score &&
+          sources == o.sources &&
+          sources_next_cursor == o.sources_next_cursor &&
           status == o.status &&
           updated_at == o.updated_at
     end
@@ -406,7 +429,7 @@ module Reacon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [active_sources, category, created_at, domain, email, first_name, first_seen, full_name, id, last_name, last_seen, linkedin, position, revealed, score, status, updated_at].hash
+      [active_sources, category, created_at, domain, email, first_name, first_seen, full_name, id, last_name, last_seen, linkedin, position, revealed, score, sources, sources_next_cursor, status, updated_at].hash
     end
 
     # Builds the object from hash
