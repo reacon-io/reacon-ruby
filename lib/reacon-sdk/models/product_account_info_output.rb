@@ -17,6 +17,9 @@ module Reacon
   class ProductAccountInfoOutput < ApiModelBase
     attr_accessor :credits_available
 
+    # Credits left in halves of a credit; creditsAvailable rounds it down.
+    attr_accessor :credits_available_exact
+
     attr_accessor :id
 
     attr_accessor :name
@@ -29,6 +32,7 @@ module Reacon
     def self.attribute_map
       {
         :'credits_available' => :'creditsAvailable',
+        :'credits_available_exact' => :'creditsAvailableExact',
         :'id' => :'id',
         :'name' => :'name',
         :'plan' => :'plan',
@@ -50,6 +54,7 @@ module Reacon
     def self.openapi_types
       {
         :'credits_available' => :'Integer',
+        :'credits_available_exact' => :'Float',
         :'id' => :'String',
         :'name' => :'String',
         :'plan' => :'String',
@@ -84,6 +89,10 @@ module Reacon
         self.credits_available = attributes[:'credits_available']
       else
         self.credits_available = nil
+      end
+
+      if attributes.key?(:'credits_available_exact')
+        self.credits_available_exact = attributes[:'credits_available_exact']
       end
 
       if attributes.key?(:'id')
@@ -157,6 +166,16 @@ module Reacon
     end
 
     # Custom attribute writer method with validation
+    # @param [Object] credits_available_exact Value to be assigned
+    def credits_available_exact=(credits_available_exact)
+      if credits_available_exact.nil?
+        fail ArgumentError, 'credits_available_exact cannot be nil'
+      end
+
+      @credits_available_exact = credits_available_exact
+    end
+
+    # Custom attribute writer method with validation
     # @param [Object] id Value to be assigned
     def id=(id)
       if id.nil?
@@ -192,6 +211,7 @@ module Reacon
       return true if self.equal?(o)
       self.class == o.class &&
           credits_available == o.credits_available &&
+          credits_available_exact == o.credits_available_exact &&
           id == o.id &&
           name == o.name &&
           plan == o.plan &&
@@ -207,7 +227,7 @@ module Reacon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [credits_available, id, name, plan, type].hash
+      [credits_available, credits_available_exact, id, name, plan, type].hash
     end
 
     # Builds the object from hash

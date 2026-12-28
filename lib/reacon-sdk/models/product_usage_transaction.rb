@@ -17,6 +17,9 @@ module Reacon
   class ProductUsageTransaction < ApiModelBase
     attr_accessor :amount
 
+    # The amount in halves of a credit; amount rounds it away from zero.
+    attr_accessor :amount_exact
+
     attr_accessor :description
 
     attr_accessor :id
@@ -29,6 +32,7 @@ module Reacon
     def self.attribute_map
       {
         :'amount' => :'amount',
+        :'amount_exact' => :'amountExact',
         :'description' => :'description',
         :'id' => :'id',
         :'occurred_at' => :'occurredAt',
@@ -50,6 +54,7 @@ module Reacon
     def self.openapi_types
       {
         :'amount' => :'Integer',
+        :'amount_exact' => :'Float',
         :'description' => :'String',
         :'id' => :'String',
         :'occurred_at' => :'Time',
@@ -84,6 +89,10 @@ module Reacon
         self.amount = attributes[:'amount']
       else
         self.amount = nil
+      end
+
+      if attributes.key?(:'amount_exact')
+        self.amount_exact = attributes[:'amount_exact']
       end
 
       if attributes.key?(:'description')
@@ -157,6 +166,16 @@ module Reacon
     end
 
     # Custom attribute writer method with validation
+    # @param [Object] amount_exact Value to be assigned
+    def amount_exact=(amount_exact)
+      if amount_exact.nil?
+        fail ArgumentError, 'amount_exact cannot be nil'
+      end
+
+      @amount_exact = amount_exact
+    end
+
+    # Custom attribute writer method with validation
     # @param [Object] id Value to be assigned
     def id=(id)
       if id.nil?
@@ -192,6 +211,7 @@ module Reacon
       return true if self.equal?(o)
       self.class == o.class &&
           amount == o.amount &&
+          amount_exact == o.amount_exact &&
           description == o.description &&
           id == o.id &&
           occurred_at == o.occurred_at &&
@@ -207,7 +227,7 @@ module Reacon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [amount, description, id, occurred_at, type].hash
+      [amount, amount_exact, description, id, occurred_at, type].hash
     end
 
     # Builds the object from hash
