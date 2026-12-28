@@ -15,6 +15,8 @@ require 'time'
 
 module Reacon
   class InsightsResponse < ApiModelBase
+    attr_accessor :accounts
+
     attr_accessor :email
 
     attr_accessor :mentions
@@ -26,6 +28,7 @@ module Reacon
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
+        :'accounts' => :'accounts',
         :'email' => :'email',
         :'mentions' => :'mentions',
         :'platforms' => :'platforms',
@@ -46,6 +49,7 @@ module Reacon
     # Attribute type mapping.
     def self.openapi_types
       {
+        :'accounts' => :'InsightAccounts',
         :'email' => :'String',
         :'mentions' => :'Array<InsightMention>',
         :'platforms' => :'Array<String>',
@@ -74,6 +78,10 @@ module Reacon
         end
         h[k.to_sym] = v
       }
+
+      if attributes.key?(:'accounts')
+        self.accounts = attributes[:'accounts']
+      end
 
       if attributes.key?(:'email')
         self.email = attributes[:'email']
@@ -184,6 +192,7 @@ module Reacon
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          accounts == o.accounts &&
           email == o.email &&
           mentions == o.mentions &&
           platforms == o.platforms &&
@@ -199,7 +208,7 @@ module Reacon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [email, mentions, platforms, platform_scan].hash
+      [accounts, email, mentions, platforms, platform_scan].hash
     end
 
     # Builds the object from hash

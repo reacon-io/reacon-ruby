@@ -15,7 +15,11 @@ require 'time'
 
 module Reacon
   class InsightPlatformDetectedEvent < ApiModelBase
+    attr_accessor :account
+
     attr_accessor :email
+
+    attr_accessor :group
 
     # Known values: platform_detected. Clients preserve future values.
     attr_accessor :kind
@@ -25,7 +29,9 @@ module Reacon
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
+        :'account' => :'account',
         :'email' => :'email',
+        :'group' => :'group',
         :'kind' => :'kind',
         :'platform' => :'platform'
       }
@@ -44,7 +50,9 @@ module Reacon
     # Attribute type mapping.
     def self.openapi_types
       {
+        :'account' => :'InsightPlatformAccount',
         :'email' => :'String',
+        :'group' => :'InsightPlatformGroup',
         :'kind' => :'String',
         :'platform' => :'String'
       }
@@ -72,10 +80,18 @@ module Reacon
         h[k.to_sym] = v
       }
 
+      if attributes.key?(:'account')
+        self.account = attributes[:'account']
+      end
+
       if attributes.key?(:'email')
         self.email = attributes[:'email']
       else
         self.email = nil
+      end
+
+      if attributes.key?(:'group')
+        self.group = attributes[:'group']
       end
 
       if attributes.key?(:'kind')
@@ -156,7 +172,9 @@ module Reacon
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          account == o.account &&
           email == o.email &&
+          group == o.group &&
           kind == o.kind &&
           platform == o.platform
     end
@@ -170,7 +188,7 @@ module Reacon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [email, kind, platform].hash
+      [account, email, group, kind, platform].hash
     end
 
     # Builds the object from hash
