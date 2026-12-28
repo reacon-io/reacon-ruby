@@ -119,6 +119,7 @@ lib/reacon-sdk/models/hub_spot_configuration_options_response_options.rb
 lib/reacon-sdk/models/hub_spot_configuration_options_response_options_owners_inner.rb
 lib/reacon-sdk/models/hub_spot_configuration_options_response_options_pipelines_inner.rb
 lib/reacon-sdk/models/hub_spot_configuration_options_response_options_pipelines_inner_stages_inner.rb
+lib/reacon-sdk/models/insight_accounts.rb
 lib/reacon-sdk/models/insight_address.rb
 lib/reacon-sdk/models/insight_address_entry.rb
 lib/reacon-sdk/models/insight_attribute.rb
@@ -126,6 +127,7 @@ lib/reacon-sdk/models/insight_error_event.rb
 lib/reacon-sdk/models/insight_evidence.rb
 lib/reacon-sdk/models/insight_final_event.rb
 lib/reacon-sdk/models/insight_geo.rb
+lib/reacon-sdk/models/insight_icon_crop.rb
 lib/reacon-sdk/models/insight_identifier.rb
 lib/reacon-sdk/models/insight_jurisdiction.rb
 lib/reacon-sdk/models/insight_mention.rb
@@ -135,7 +137,9 @@ lib/reacon-sdk/models/insight_mention_insight_event.rb
 lib/reacon-sdk/models/insight_office.rb
 lib/reacon-sdk/models/insight_organization.rb
 lib/reacon-sdk/models/insight_phone.rb
+lib/reacon-sdk/models/insight_platform_account.rb
 lib/reacon-sdk/models/insight_platform_detected_event.rb
+lib/reacon-sdk/models/insight_platform_group.rb
 lib/reacon-sdk/models/insight_platform_progress_event.rb
 lib/reacon-sdk/models/insight_platform_scan.rb
 lib/reacon-sdk/models/insight_platform_scan_event.rb
