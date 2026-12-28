@@ -101,8 +101,18 @@ module Reacon
     attr_accessor :temp_folder_path
 
     # Total JSON/CSV network deadline in seconds, including response body reads.
-    # Default to 30; must be finite and positive. Per-call: request_timeout.
-    attr_accessor :timeout
+    # Default to 30, and to 90 for get_email_insights; must be finite and positive. Per-call: request_timeout.
+    attr_reader :timeout
+
+    def timeout=(seconds)
+      @timeout_set = true
+      @timeout = seconds
+    end
+
+    # Whether the caller chose the limit.
+    def timeout_set?
+      @timeout_set == true
+    end
 
     # Set this to false to skip client side validation in the operation.
     # Default to true.

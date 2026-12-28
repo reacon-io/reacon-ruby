@@ -15,15 +15,23 @@ require 'time'
 
 module Reacon
   class EmailPage < ApiModelBase
+    # True when the page ends where the free plan does and there are more emails.
+    attr_accessor :limited_by_plan
+
     attr_accessor :next_cursor
 
     attr_accessor :results
 
+    # Every email known at the domain, whatever this page shows.
+    attr_accessor :total
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
+        :'limited_by_plan' => :'limitedByPlan',
         :'next_cursor' => :'nextCursor',
-        :'results' => :'results'
+        :'results' => :'results',
+        :'total' => :'total'
       }
     end
 
@@ -40,8 +48,10 @@ module Reacon
     # Attribute type mapping.
     def self.openapi_types
       {
+        :'limited_by_plan' => :'Boolean',
         :'next_cursor' => :'String',
-        :'results' => :'Array<EmailPageResultsInner>'
+        :'results' => :'Array<EmailPageResultsInner>',
+        :'total' => :'Integer'
       }
     end
 
@@ -68,6 +78,10 @@ module Reacon
         h[k.to_sym] = v
       }
 
+      if attributes.key?(:'limited_by_plan')
+        self.limited_by_plan = attributes[:'limited_by_plan']
+      end
+
       if attributes.key?(:'next_cursor')
         self.next_cursor = attributes[:'next_cursor']
       else
@@ -80,6 +94,10 @@ module Reacon
         end
       else
         self.results = nil
+      end
+
+      if attributes.key?(:'total')
+        self.total = attributes[:'total']
       end
     end
 
@@ -118,8 +136,10 @@ module Reacon
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          limited_by_plan == o.limited_by_plan &&
           next_cursor == o.next_cursor &&
-          results == o.results
+          results == o.results &&
+          total == o.total
     end
 
     # @see the `==` method
@@ -131,7 +151,7 @@ module Reacon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [next_cursor, results].hash
+      [limited_by_plan, next_cursor, results, total].hash
     end
 
     # Builds the object from hash

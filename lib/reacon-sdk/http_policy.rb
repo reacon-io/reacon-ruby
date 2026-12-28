@@ -31,6 +31,11 @@ module Reacon
     class DeadlineExceeded < Exception; end
     private_constant :DeadlineExceeded
 
+    # A Web insights search can take about 50 seconds; every other call keeps 30.
+    def self.default_seconds(config, path)
+      !config.timeout_set? && path.match?(%r{\A/v1/insights/[^/]+\z}) ? 90 : config.timeout
+    end
+
     def self.seconds(value)
       unless value.is_a?(Numeric) && value.real? && value.finite? && value.positive?
         raise ArgumentError, 'request_timeout must be a finite positive number of seconds'
@@ -128,7 +133,7 @@ module Reacon
     end
 
     def call_api(http_method, path, opts = {})
-      seconds = HttpPolicy.seconds(opts.fetch(:request_timeout, config.timeout))
+      seconds = HttpPolicy.seconds(opts.fetch(:request_timeout) { HttpPolicy.default_seconds(config, path) })
       stream = nil
       response = HttpPolicy.request(seconds) do
         connection(opts).public_send(http_method.to_sym.downcase) do |req|
