@@ -173,8 +173,8 @@ module Reacon
       return data, status_code, headers
     end
 
-    # List and reveal emails for a domain
-    # Lists emails. sources is deprecated and always empty, and sourcesLimit is ignored: use listEmailMentions for the sources. Revealed emails carry active_sources, the number of distinct pages that showed them recently (currently the last 30 days), or null when unknown. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
+    # List emails for a domain
+    # Lists emails. sources is deprecated and always empty, and sourcesLimit is ignored: use listEmailMentions for the sources. Every email carries active_sources, the number of distinct pages that showed it recently (currently the last 30 days), or null when unknown. Until your team reveals an email, email, last_name, full_name, position and linkedin are null; first_name and category stay. position_known and linkedin_known say whether a job title and a LinkedIn profile are known. The free plan lists only the first emails of a domain, the same ones it can reveal: nextCursor is null at that point, a larger limit is cut there, and a cursor or an offset after it answers 403 with code FREE_TIER_LIMITATION. total is the number of emails known at the domain, and limitedByPlan is true when the page ends at that point and there are more. Listing is free; revealing an email costs credits. onlyIfFree is deprecated and ignored. HTTP 402 is deprecated here and no longer sent. At least 15 requests per second and 500 per minute are accepted per API key. On a domain with a very large number of people, a search that takes too long answers 503 with code SEARCH_BUSY and Retry-After. The nextCursor value is null at the end. A cursor that is no longer valid answers 400 with code INVALID_CURSOR: start again without a cursor. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies.
     # @param domain [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :limit 
@@ -190,8 +190,8 @@ module Reacon
       data
     end
 
-    # List and reveal emails for a domain
-    # Lists emails. sources is deprecated and always empty, and sourcesLimit is ignored: use listEmailMentions for the sources. Revealed emails carry active_sources, the number of distinct pages that showed them recently (currently the last 30 days), or null when unknown. This request may consume credits even though it uses GET. The nextCursor value is null at the end. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies. Do not automatically retry a failed or interrupted request.
+    # List emails for a domain
+    # Lists emails. sources is deprecated and always empty, and sourcesLimit is ignored: use listEmailMentions for the sources. Every email carries active_sources, the number of distinct pages that showed it recently (currently the last 30 days), or null when unknown. Until your team reveals an email, email, last_name, full_name, position and linkedin are null; first_name and category stay. position_known and linkedin_known say whether a job title and a LinkedIn profile are known. The free plan lists only the first emails of a domain, the same ones it can reveal: nextCursor is null at that point, a larger limit is cut there, and a cursor or an offset after it answers 403 with code FREE_TIER_LIMITATION. total is the number of emails known at the domain, and limitedByPlan is true when the page ends at that point and there are more. Listing is free; revealing an email costs credits. onlyIfFree is deprecated and ignored. HTTP 402 is deprecated here and no longer sent. At least 15 requests per second and 500 per minute are accepted per API key. On a domain with a very large number of people, a search that takes too long answers 503 with code SEARCH_BUSY and Retry-After. The nextCursor value is null at the end. A cursor that is no longer valid answers 400 with code INVALID_CURSOR: start again without a cursor. X-Reacon-Cursor overrides cursor; when both limits are present, the smaller limit applies.
     # @param domain [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :limit 
@@ -291,7 +291,7 @@ module Reacon
     end
 
     # Reveal an email profile
-    # Reveals an email profile and may create a team lead. active_sources is the number of distinct pages that showed the email recently (currently the last 30 days), or null when unknown. 0 does not mean that there are no sources: we may not have visited those pages again yet; last_seen says when a page last showed the email. The pages themselves, older and imported ones included, are part of Web insights: mentions is deprecated and always an empty list, use listEmailMentions. May spend credits despite using GET. A 404 uses a nested error object. Do not automatically retry an interrupted request.
+    # Reveals an email profile and may create a team lead. active_sources is the number of distinct pages that showed the email recently (currently the last 30 days), or null when unknown. 0 does not mean that there are no sources: we may not have visited those pages again yet; last_seen says when a page last showed the email. The pages themselves, older and imported ones included, are part of Web insights: mentions is deprecated and always an empty list, use listEmailMentions. May spend credits despite using GET. On the free plan, an email at a domain with a very large number of people can answer 503 with code SEARCH_BUSY and Retry-After: nothing was charged. A 404 uses a nested error object. Do not automatically retry an interrupted request.
     # @param email [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :limit Accepted and ignored: a reveal no longer carries sources.
@@ -303,7 +303,7 @@ module Reacon
     end
 
     # Reveal an email profile
-    # Reveals an email profile and may create a team lead. active_sources is the number of distinct pages that showed the email recently (currently the last 30 days), or null when unknown. 0 does not mean that there are no sources: we may not have visited those pages again yet; last_seen says when a page last showed the email. The pages themselves, older and imported ones included, are part of Web insights: mentions is deprecated and always an empty list, use listEmailMentions. May spend credits despite using GET. A 404 uses a nested error object. Do not automatically retry an interrupted request.
+    # Reveals an email profile and may create a team lead. active_sources is the number of distinct pages that showed the email recently (currently the last 30 days), or null when unknown. 0 does not mean that there are no sources: we may not have visited those pages again yet; last_seen says when a page last showed the email. The pages themselves, older and imported ones included, are part of Web insights: mentions is deprecated and always an empty list, use listEmailMentions. May spend credits despite using GET. On the free plan, an email at a domain with a very large number of people can answer 503 with code SEARCH_BUSY and Retry-After: nothing was charged. A 404 uses a nested error object. Do not automatically retry an interrupted request.
     # @param email [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :limit Accepted and ignored: a reveal no longer carries sources.
@@ -376,7 +376,7 @@ module Reacon
     end
 
     # Reveal an email profile by ID
-    # Reveals an email profile by its stable ID, with active_sources and the always empty, deprecated mentions as in revealEmail. May spend credits and create a lead. A 404 uses a nested error object. Do not automatically retry.
+    # Reveals an email profile by its stable ID, with active_sources and the always empty, deprecated mentions as in revealEmail, and the same 503. May spend credits and create a lead. A 404 uses a nested error object. Do not automatically retry.
     # @param id [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :limit Accepted and ignored: a reveal no longer carries sources.
@@ -388,7 +388,7 @@ module Reacon
     end
 
     # Reveal an email profile by ID
-    # Reveals an email profile by its stable ID, with active_sources and the always empty, deprecated mentions as in revealEmail. May spend credits and create a lead. A 404 uses a nested error object. Do not automatically retry.
+    # Reveals an email profile by its stable ID, with active_sources and the always empty, deprecated mentions as in revealEmail, and the same 503. May spend credits and create a lead. A 404 uses a nested error object. Do not automatically retry.
     # @param id [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :limit Accepted and ignored: a reveal no longer carries sources.

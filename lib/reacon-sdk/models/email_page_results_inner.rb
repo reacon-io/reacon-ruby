@@ -39,7 +39,11 @@ module Reacon
 
     attr_accessor :linkedin
 
+    attr_accessor :linkedin_known
+
     attr_accessor :position
+
+    attr_accessor :position_known
 
     attr_accessor :revealed
 
@@ -71,7 +75,9 @@ module Reacon
         :'last_name' => :'last_name',
         :'last_seen' => :'last_seen',
         :'linkedin' => :'linkedin',
+        :'linkedin_known' => :'linkedin_known',
         :'position' => :'position',
+        :'position_known' => :'position_known',
         :'revealed' => :'revealed',
         :'score' => :'score',
         :'sources' => :'sources',
@@ -106,7 +112,9 @@ module Reacon
         :'last_name' => :'String',
         :'last_seen' => :'String',
         :'linkedin' => :'String',
+        :'linkedin_known' => :'Boolean',
         :'position' => :'String',
+        :'position_known' => :'Boolean',
         :'revealed' => :'Boolean',
         :'score' => :'Float',
         :'sources' => :'Array<EmailPageResultsInnerSourcesInner>',
@@ -205,8 +213,16 @@ module Reacon
         self.linkedin = attributes[:'linkedin']
       end
 
+      if attributes.key?(:'linkedin_known')
+        self.linkedin_known = attributes[:'linkedin_known']
+      end
+
       if attributes.key?(:'position')
         self.position = attributes[:'position']
+      end
+
+      if attributes.key?(:'position_known')
+        self.position_known = attributes[:'position_known']
       end
 
       if attributes.key?(:'revealed')
@@ -411,7 +427,9 @@ module Reacon
           last_name == o.last_name &&
           last_seen == o.last_seen &&
           linkedin == o.linkedin &&
+          linkedin_known == o.linkedin_known &&
           position == o.position &&
+          position_known == o.position_known &&
           revealed == o.revealed &&
           score == o.score &&
           sources == o.sources &&
@@ -429,7 +447,7 @@ module Reacon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [active_sources, category, created_at, domain, email, first_name, first_seen, full_name, id, last_name, last_seen, linkedin, position, revealed, score, sources, sources_next_cursor, status, updated_at].hash
+      [active_sources, category, created_at, domain, email, first_name, first_seen, full_name, id, last_name, last_seen, linkedin, linkedin_known, position, position_known, revealed, score, sources, sources_next_cursor, status, updated_at].hash
     end
 
     # Builds the object from hash
