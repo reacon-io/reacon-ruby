@@ -17,7 +17,13 @@ module Reacon
   class ProductUsageOutput < ApiModelBase
     attr_accessor :credits_available
 
+    # Credits left in halves of a credit; creditsAvailable rounds it down.
+    attr_accessor :credits_available_exact
+
     attr_accessor :credits_used
+
+    # Credits used in halves of a credit; creditsUsed rounds it up.
+    attr_accessor :credits_used_exact
 
     attr_accessor :next_expiration
 
@@ -27,7 +33,9 @@ module Reacon
     def self.attribute_map
       {
         :'credits_available' => :'creditsAvailable',
+        :'credits_available_exact' => :'creditsAvailableExact',
         :'credits_used' => :'creditsUsed',
+        :'credits_used_exact' => :'creditsUsedExact',
         :'next_expiration' => :'nextExpiration',
         :'requests' => :'requests'
       }
@@ -47,7 +55,9 @@ module Reacon
     def self.openapi_types
       {
         :'credits_available' => :'Integer',
+        :'credits_available_exact' => :'Float',
         :'credits_used' => :'Integer',
+        :'credits_used_exact' => :'Float',
         :'next_expiration' => :'Time',
         :'requests' => :'Integer'
       }
@@ -82,10 +92,18 @@ module Reacon
         self.credits_available = nil
       end
 
+      if attributes.key?(:'credits_available_exact')
+        self.credits_available_exact = attributes[:'credits_available_exact']
+      end
+
       if attributes.key?(:'credits_used')
         self.credits_used = attributes[:'credits_used']
       else
         self.credits_used = nil
+      end
+
+      if attributes.key?(:'credits_used_exact')
+        self.credits_used_exact = attributes[:'credits_used_exact']
       end
 
       if attributes.key?(:'next_expiration')
@@ -142,6 +160,16 @@ module Reacon
     end
 
     # Custom attribute writer method with validation
+    # @param [Object] credits_available_exact Value to be assigned
+    def credits_available_exact=(credits_available_exact)
+      if credits_available_exact.nil?
+        fail ArgumentError, 'credits_available_exact cannot be nil'
+      end
+
+      @credits_available_exact = credits_available_exact
+    end
+
+    # Custom attribute writer method with validation
     # @param [Object] credits_used Value to be assigned
     def credits_used=(credits_used)
       if credits_used.nil?
@@ -149,6 +177,16 @@ module Reacon
       end
 
       @credits_used = credits_used
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] credits_used_exact Value to be assigned
+    def credits_used_exact=(credits_used_exact)
+      if credits_used_exact.nil?
+        fail ArgumentError, 'credits_used_exact cannot be nil'
+      end
+
+      @credits_used_exact = credits_used_exact
     end
 
     # Custom attribute writer method with validation
@@ -167,7 +205,9 @@ module Reacon
       return true if self.equal?(o)
       self.class == o.class &&
           credits_available == o.credits_available &&
+          credits_available_exact == o.credits_available_exact &&
           credits_used == o.credits_used &&
+          credits_used_exact == o.credits_used_exact &&
           next_expiration == o.next_expiration &&
           requests == o.requests
     end
@@ -181,7 +221,7 @@ module Reacon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [credits_available, credits_used, next_expiration, requests].hash
+      [credits_available, credits_available_exact, credits_used, credits_used_exact, next_expiration, requests].hash
     end
 
     # Builds the object from hash
