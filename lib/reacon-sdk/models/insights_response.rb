@@ -19,6 +19,9 @@ module Reacon
 
     attr_accessor :email
 
+    # Since when your team has this result (UTC). Present only when you ask again for an email your team already has.
+    attr_accessor :fetched_at
+
     attr_accessor :mentions
 
     attr_accessor :platforms
@@ -30,6 +33,7 @@ module Reacon
       {
         :'accounts' => :'accounts',
         :'email' => :'email',
+        :'fetched_at' => :'fetchedAt',
         :'mentions' => :'mentions',
         :'platforms' => :'platforms',
         :'platform_scan' => :'platformScan'
@@ -51,6 +55,7 @@ module Reacon
       {
         :'accounts' => :'InsightAccounts',
         :'email' => :'String',
+        :'fetched_at' => :'Time',
         :'mentions' => :'Array<InsightMention>',
         :'platforms' => :'Array<String>',
         :'platform_scan' => :'InsightPlatformScan'
@@ -87,6 +92,10 @@ module Reacon
         self.email = attributes[:'email']
       else
         self.email = nil
+      end
+
+      if attributes.key?(:'fetched_at')
+        self.fetched_at = attributes[:'fetched_at']
       end
 
       if attributes.key?(:'mentions')
@@ -194,6 +203,7 @@ module Reacon
       self.class == o.class &&
           accounts == o.accounts &&
           email == o.email &&
+          fetched_at == o.fetched_at &&
           mentions == o.mentions &&
           platforms == o.platforms &&
           platform_scan == o.platform_scan
@@ -208,7 +218,7 @@ module Reacon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [accounts, email, mentions, platforms, platform_scan].hash
+      [accounts, email, fetched_at, mentions, platforms, platform_scan].hash
     end
 
     # Builds the object from hash
