@@ -17,6 +17,9 @@ module Reacon
   class CreateLeadRequest < ApiModelBase
     attr_accessor :company
 
+    # A company of the shared directory (see the companies list). Without it, and without company details, the company is found from the email domain. An unknown id is refused with INVALID_COMPANY_ID.
+    attr_accessor :company_id
+
     attr_accessor :email
 
     attr_accessor :person
@@ -27,6 +30,7 @@ module Reacon
     def self.attribute_map
       {
         :'company' => :'company',
+        :'company_id' => :'company_id',
         :'email' => :'email',
         :'person' => :'person',
         :'tags' => :'tags'
@@ -47,6 +51,7 @@ module Reacon
     def self.openapi_types
       {
         :'company' => :'CreateLeadRequestCompany',
+        :'company_id' => :'String',
         :'email' => :'String',
         :'person' => :'CreateLeadRequestPerson',
         :'tags' => :'Array<String>'
@@ -56,6 +61,7 @@ module Reacon
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'company_id',
       ])
     end
 
@@ -77,6 +83,10 @@ module Reacon
 
       if attributes.key?(:'company')
         self.company = attributes[:'company']
+      end
+
+      if attributes.key?(:'company_id')
+        self.company_id = attributes[:'company_id']
       end
 
       if attributes.key?(:'email')
@@ -132,6 +142,7 @@ module Reacon
       return true if self.equal?(o)
       self.class == o.class &&
           company == o.company &&
+          company_id == o.company_id &&
           email == o.email &&
           person == o.person &&
           tags == o.tags
@@ -146,7 +157,7 @@ module Reacon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [company, email, person, tags].hash
+      [company, company_id, email, person, tags].hash
     end
 
     # Builds the object from hash

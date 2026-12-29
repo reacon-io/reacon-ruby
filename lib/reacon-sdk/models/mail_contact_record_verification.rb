@@ -14,6 +14,7 @@ require 'date'
 require 'time'
 
 module Reacon
+  # Our newest check result, if the team paid for one of this address in any month; otherwise only the status the team brought itself.
   class MailContactRecordVerification < ApiModelBase
     attr_accessor :last_verified_at
 

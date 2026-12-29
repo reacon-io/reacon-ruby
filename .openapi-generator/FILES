@@ -520,6 +520,7 @@ lib/reacon-sdk/models/product_connected_app_push_input.rb
 lib/reacon-sdk/models/product_connected_app_push_output.rb
 lib/reacon-sdk/models/product_connected_apps_execution.rb
 lib/reacon-sdk/models/product_connected_apps_output.rb
+lib/reacon-sdk/models/product_created_lead.rb
 lib/reacon-sdk/models/product_custom_attribute.rb
 lib/reacon-sdk/models/product_custom_attribute_create_execution.rb
 lib/reacon-sdk/models/product_custom_attribute_create_input.rb

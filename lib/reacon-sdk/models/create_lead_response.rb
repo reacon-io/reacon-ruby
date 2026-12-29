@@ -15,11 +15,15 @@ require 'time'
 
 module Reacon
   class CreateLeadResponse < ApiModelBase
+    # false when the team already had a lead with this email: that lead is returned unchanged and the submitted details are not saved.
+    attr_accessor :created
+
     attr_accessor :lead
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
+        :'created' => :'created',
         :'lead' => :'lead'
       }
     end
@@ -37,6 +41,7 @@ module Reacon
     # Attribute type mapping.
     def self.openapi_types
       {
+        :'created' => :'Boolean',
         :'lead' => :'CreateLeadResponseLead'
       }
     end
@@ -62,6 +67,10 @@ module Reacon
         end
         h[k.to_sym] = v
       }
+
+      if attributes.key?(:'created')
+        self.created = attributes[:'created']
+      end
 
       if attributes.key?(:'lead')
         self.lead = attributes[:'lead']
@@ -105,6 +114,7 @@ module Reacon
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          created == o.created &&
           lead == o.lead
     end
 
@@ -117,7 +127,7 @@ module Reacon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [lead].hash
+      [created, lead].hash
     end
 
     # Builds the object from hash

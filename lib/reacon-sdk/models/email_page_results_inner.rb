@@ -136,6 +136,7 @@ module Reacon
         :'linkedin',
         :'position',
         :'sources_next_cursor',
+        :'updated_at'
       ])
     end
 
@@ -297,10 +298,6 @@ module Reacon
         invalid_properties.push('invalid value for "status", status cannot be nil.')
       end
 
-      if @updated_at.nil?
-        invalid_properties.push('invalid value for "updated_at", updated_at cannot be nil.')
-      end
-
       invalid_properties
     end
 
@@ -316,7 +313,6 @@ module Reacon
       return false if @revealed.nil?
       return false if @score.nil?
       return false if @status.nil?
-      return false if @updated_at.nil?
       true
     end
 
@@ -398,16 +394,6 @@ module Reacon
       end
 
       @status = status
-    end
-
-    # Custom attribute writer method with validation
-    # @param [Object] updated_at Value to be assigned
-    def updated_at=(updated_at)
-      if updated_at.nil?
-        fail ArgumentError, 'updated_at cannot be nil'
-      end
-
-      @updated_at = updated_at
     end
 
     # Checks equality by comparing each attribute.
