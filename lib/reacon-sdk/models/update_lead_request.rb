@@ -21,6 +21,9 @@ module Reacon
 
     attr_accessor :company_founded_on
 
+    # A company of the shared directory (see the companies list). null removes the link. So does any company detail with a value sent without company_id: the lead then shows only its own company details. An unknown id is refused with INVALID_COMPANY_ID.
+    attr_accessor :company_id
+
     attr_accessor :company_industry
 
     attr_accessor :company_linkedin
@@ -63,6 +66,7 @@ module Reacon
         :'company' => :'company',
         :'company_addresses' => :'company_addresses',
         :'company_founded_on' => :'company_founded_on',
+        :'company_id' => :'company_id',
         :'company_industry' => :'company_industry',
         :'company_linkedin' => :'company_linkedin',
         :'company_location' => :'company_location',
@@ -100,6 +104,7 @@ module Reacon
         :'company' => :'UpdateLeadRequestCompany',
         :'company_addresses' => :'Array<CompanyListResultsInnerAddressesInner>',
         :'company_founded_on' => :'String',
+        :'company_id' => :'String',
         :'company_industry' => :'String',
         :'company_linkedin' => :'String',
         :'company_location' => :'String',
@@ -126,6 +131,7 @@ module Reacon
       Set.new([
         :'company_addresses',
         :'company_founded_on',
+        :'company_id',
         :'company_industry',
         :'company_linkedin',
         :'company_location',
@@ -175,6 +181,10 @@ module Reacon
 
       if attributes.key?(:'company_founded_on')
         self.company_founded_on = attributes[:'company_founded_on']
+      end
+
+      if attributes.key?(:'company_id')
+        self.company_id = attributes[:'company_id']
       end
 
       if attributes.key?(:'company_industry')
@@ -276,6 +286,7 @@ module Reacon
           company == o.company &&
           company_addresses == o.company_addresses &&
           company_founded_on == o.company_founded_on &&
+          company_id == o.company_id &&
           company_industry == o.company_industry &&
           company_linkedin == o.company_linkedin &&
           company_location == o.company_location &&
@@ -305,7 +316,7 @@ module Reacon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [company, company_addresses, company_founded_on, company_industry, company_linkedin, company_location, company_name, company_number_of_employees, company_stock, company_twitter, company_type, company_website, person, person_first_name, person_last_name, person_lead_location, person_linkedin, person_phone_number, person_position, person_twitter, tags].hash
+      [company, company_addresses, company_founded_on, company_id, company_industry, company_linkedin, company_location, company_name, company_number_of_employees, company_stock, company_twitter, company_type, company_website, person, person_first_name, person_last_name, person_lead_location, person_linkedin, person_phone_number, person_position, person_twitter, tags].hash
     end
 
     # Builds the object from hash

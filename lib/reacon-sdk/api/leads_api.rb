@@ -20,7 +20,7 @@ module Reacon
       @api_client = api_client
     end
     # Create a lead in a team
-    # Creates a lead for the authenticated team. An API key cannot create leads for another team. Uses HTTP 200 with a lead envelope. No idempotency key is implemented; do not automatically retry.
+    # Creates a lead for the authenticated team. An API key cannot create leads for another team. Uses HTTP 200 with a lead envelope. When the team already has a lead with this email, created is false, that lead is returned unchanged and the submitted details are not saved. An unknown company_id is refused with INVALID_COMPANY_ID. No idempotency key is implemented; do not automatically retry.
     # @param team_id [String] 
     # @param create_lead_request [CreateLeadRequest] 
     # @param [Hash] opts the optional parameters
@@ -31,7 +31,7 @@ module Reacon
     end
 
     # Create a lead in a team
-    # Creates a lead for the authenticated team. An API key cannot create leads for another team. Uses HTTP 200 with a lead envelope. No idempotency key is implemented; do not automatically retry.
+    # Creates a lead for the authenticated team. An API key cannot create leads for another team. Uses HTTP 200 with a lead envelope. When the team already has a lead with this email, created is false, that lead is returned unchanged and the submitted details are not saved. An unknown company_id is refused with INVALID_COMPANY_ID. No idempotency key is implemented; do not automatically retry.
     # @param team_id [String] 
     # @param create_lead_request [CreateLeadRequest] 
     # @param [Hash] opts the optional parameters
@@ -427,7 +427,7 @@ module Reacon
     end
 
     # Update a lead
-    # Updates a lead visible to the authenticated team and returns the updated lead envelope. This endpoint uses POST. Missing leads or an update with no changes can return 404; do not automatically replay.
+    # Updates a lead visible to the authenticated team and returns the updated lead envelope. Fields that are not sent stay as they are; null empties a field. For a lead linked to a company, a company detail with a value sent without company_id removes the link; company_id null removes it too. This endpoint uses POST. Missing leads or an update with no changes can return 404; do not automatically replay.
     # @param lead_id [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [UpdateLeadRequest] :update_lead_request 
@@ -438,7 +438,7 @@ module Reacon
     end
 
     # Update a lead
-    # Updates a lead visible to the authenticated team and returns the updated lead envelope. This endpoint uses POST. Missing leads or an update with no changes can return 404; do not automatically replay.
+    # Updates a lead visible to the authenticated team and returns the updated lead envelope. Fields that are not sent stay as they are; null empties a field. For a lead linked to a company, a company detail with a value sent without company_id removes the link; company_id null removes it too. This endpoint uses POST. Missing leads or an update with no changes can return 404; do not automatically replay.
     # @param lead_id [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [UpdateLeadRequest] :update_lead_request 

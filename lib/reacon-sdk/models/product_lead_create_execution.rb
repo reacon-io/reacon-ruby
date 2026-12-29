@@ -69,7 +69,7 @@ module Reacon
     def self.openapi_types
       {
         :'execution_id' => :'String',
-        :'output' => :'ProductLeadWithAttributes',
+        :'output' => :'ProductCreatedLead',
         :'replay' => :'Boolean',
         :'tool' => :'String'
       }
