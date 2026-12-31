@@ -23,11 +23,16 @@ module Reacon
 
     attr_accessor :issues
 
+    attr_accessor :last_clear
+
     attr_accessor :message
 
     attr_accessor :remaining_credits
 
     attr_accessor :request_id
+
+    # Seconds to wait before sending the request again; the same as the Retry-After header.
+    attr_accessor :retry_after_seconds
 
     attr_accessor :status_code
 
@@ -40,9 +45,11 @@ module Reacon
         :'details' => :'details',
         :'error' => :'error',
         :'issues' => :'issues',
+        :'last_clear' => :'lastClear',
         :'message' => :'message',
         :'remaining_credits' => :'remainingCredits',
         :'request_id' => :'requestId',
+        :'retry_after_seconds' => :'retryAfterSeconds',
         :'status_code' => :'statusCode',
         :'updated_at' => :'updatedAt'
       }
@@ -65,9 +72,11 @@ module Reacon
         :'details' => :'String',
         :'error' => :'String',
         :'issues' => :'Array<ApiValidationIssue>',
+        :'last_clear' => :'LastClearResult',
         :'message' => :'String',
         :'remaining_credits' => :'Float',
         :'request_id' => :'String',
+        :'retry_after_seconds' => :'Integer',
         :'status_code' => :'Integer',
         :'updated_at' => :'Time'
       }
@@ -115,6 +124,10 @@ module Reacon
         end
       end
 
+      if attributes.key?(:'last_clear')
+        self.last_clear = attributes[:'last_clear']
+      end
+
       if attributes.key?(:'message')
         self.message = attributes[:'message']
       end
@@ -125,6 +138,10 @@ module Reacon
 
       if attributes.key?(:'request_id')
         self.request_id = attributes[:'request_id']
+      end
+
+      if attributes.key?(:'retry_after_seconds')
+        self.retry_after_seconds = attributes[:'retry_after_seconds']
       end
 
       if attributes.key?(:'status_code')
@@ -145,6 +162,10 @@ module Reacon
         invalid_properties.push('invalid value for "error", error cannot be nil.')
       end
 
+      if !@retry_after_seconds.nil? && @retry_after_seconds < 1
+        invalid_properties.push('invalid value for "retry_after_seconds", must be greater than or equal to 1.')
+      end
+
       invalid_properties
     end
 
@@ -153,6 +174,7 @@ module Reacon
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
       return false if @error.nil?
+      return false if !@retry_after_seconds.nil? && @retry_after_seconds < 1
       true
     end
 
@@ -166,6 +188,20 @@ module Reacon
       @error = error
     end
 
+    # Custom attribute writer method with validation
+    # @param [Object] retry_after_seconds Value to be assigned
+    def retry_after_seconds=(retry_after_seconds)
+      if retry_after_seconds.nil?
+        fail ArgumentError, 'retry_after_seconds cannot be nil'
+      end
+
+      if retry_after_seconds < 1
+        fail ArgumentError, 'invalid value for "retry_after_seconds", must be greater than or equal to 1.'
+      end
+
+      @retry_after_seconds = retry_after_seconds
+    end
+
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(o)
@@ -175,9 +211,11 @@ module Reacon
           details == o.details &&
           error == o.error &&
           issues == o.issues &&
+          last_clear == o.last_clear &&
           message == o.message &&
           remaining_credits == o.remaining_credits &&
           request_id == o.request_id &&
+          retry_after_seconds == o.retry_after_seconds &&
           status_code == o.status_code &&
           updated_at == o.updated_at
     end
@@ -191,7 +229,7 @@ module Reacon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [code, details, error, issues, message, remaining_credits, request_id, status_code, updated_at].hash
+      [code, details, error, issues, last_clear, message, remaining_credits, request_id, retry_after_seconds, status_code, updated_at].hash
     end
 
     # Builds the object from hash

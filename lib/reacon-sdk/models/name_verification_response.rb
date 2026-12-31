@@ -17,16 +17,32 @@ module Reacon
   class NameVerificationResponse < ApiModelBase
     attr_accessor :global_stages
 
+    attr_accessor :message
+
+    attr_accessor :next_retry_at
+
     attr_accessor :patterns
 
     attr_accessor :results
+
+    attr_accessor :retry_after_seconds
+
+    # Known values: queued, processing. Clients preserve future values.
+    attr_accessor :state
+
+    attr_accessor :updated_at
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'global_stages' => :'globalStages',
+        :'message' => :'message',
+        :'next_retry_at' => :'nextRetryAt',
         :'patterns' => :'patterns',
-        :'results' => :'results'
+        :'results' => :'results',
+        :'retry_after_seconds' => :'retryAfterSeconds',
+        :'state' => :'state',
+        :'updated_at' => :'updatedAt'
       }
     end
 
@@ -44,8 +60,13 @@ module Reacon
     def self.openapi_types
       {
         :'global_stages' => :'Array<VerificationStage>',
+        :'message' => :'String',
+        :'next_retry_at' => :'Time',
         :'patterns' => :'Array<NamePattern>',
-        :'results' => :'Array<NameVerificationItem>'
+        :'results' => :'Array<NameVerificationItem>',
+        :'retry_after_seconds' => :'Integer',
+        :'state' => :'String',
+        :'updated_at' => :'Time'
       }
     end
 
@@ -79,6 +100,14 @@ module Reacon
         self.global_stages = nil
       end
 
+      if attributes.key?(:'message')
+        self.message = attributes[:'message']
+      end
+
+      if attributes.key?(:'next_retry_at')
+        self.next_retry_at = attributes[:'next_retry_at']
+      end
+
       if attributes.key?(:'patterns')
         if (value = attributes[:'patterns']).is_a?(Array)
           self.patterns = value
@@ -93,6 +122,18 @@ module Reacon
         end
       else
         self.results = nil
+      end
+
+      if attributes.key?(:'retry_after_seconds')
+        self.retry_after_seconds = attributes[:'retry_after_seconds']
+      end
+
+      if attributes.key?(:'state')
+        self.state = attributes[:'state']
+      end
+
+      if attributes.key?(:'updated_at')
+        self.updated_at = attributes[:'updated_at']
       end
     end
 
@@ -162,8 +203,13 @@ module Reacon
       return true if self.equal?(o)
       self.class == o.class &&
           global_stages == o.global_stages &&
+          message == o.message &&
+          next_retry_at == o.next_retry_at &&
           patterns == o.patterns &&
-          results == o.results
+          results == o.results &&
+          retry_after_seconds == o.retry_after_seconds &&
+          state == o.state &&
+          updated_at == o.updated_at
     end
 
     # @see the `==` method
@@ -175,7 +221,7 @@ module Reacon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [global_stages, patterns, results].hash
+      [global_stages, message, next_retry_at, patterns, results, retry_after_seconds, state, updated_at].hash
     end
 
     # Builds the object from hash

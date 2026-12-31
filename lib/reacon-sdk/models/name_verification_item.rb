@@ -15,18 +15,25 @@ require 'time'
 
 module Reacon
   class NameVerificationItem < ApiModelBase
+    attr_accessor :checked_at
+
+    attr_accessor :email
+
+    # No longer sent: verdict unknown says that an address could not be checked.
     attr_accessor :error
 
     attr_accessor :id
 
     attr_accessor :updated_at
 
-    # Known values: deliverable, undeliverable. Clients preserve future values.
+    # Known values: deliverable, undeliverable, accepts_all, unknown. Clients preserve future values.
     attr_accessor :verdict
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
+        :'checked_at' => :'checkedAt',
+        :'email' => :'email',
         :'error' => :'error',
         :'id' => :'id',
         :'updated_at' => :'updatedAt',
@@ -47,6 +54,8 @@ module Reacon
     # Attribute type mapping.
     def self.openapi_types
       {
+        :'checked_at' => :'Time',
+        :'email' => :'String',
         :'error' => :'String',
         :'id' => :'String',
         :'updated_at' => :'Time',
@@ -75,6 +84,14 @@ module Reacon
         end
         h[k.to_sym] = v
       }
+
+      if attributes.key?(:'checked_at')
+        self.checked_at = attributes[:'checked_at']
+      end
+
+      if attributes.key?(:'email')
+        self.email = attributes[:'email']
+      end
 
       if attributes.key?(:'error')
         self.error = attributes[:'error']
@@ -164,6 +181,8 @@ module Reacon
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          checked_at == o.checked_at &&
+          email == o.email &&
           error == o.error &&
           id == o.id &&
           updated_at == o.updated_at &&
@@ -179,7 +198,7 @@ module Reacon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [error, id, updated_at, verdict].hash
+      [checked_at, email, error, id, updated_at, verdict].hash
     end
 
     # Builds the object from hash

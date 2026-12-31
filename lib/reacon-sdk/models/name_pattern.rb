@@ -19,11 +19,14 @@ module Reacon
 
     attr_accessor :score
 
+    attr_accessor :seen
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'pattern' => :'pattern',
-        :'score' => :'score'
+        :'score' => :'score',
+        :'seen' => :'seen'
       }
     end
 
@@ -41,7 +44,8 @@ module Reacon
     def self.openapi_types
       {
         :'pattern' => :'String',
-        :'score' => :'Float'
+        :'score' => :'Float',
+        :'seen' => :'Integer'
       }
     end
 
@@ -77,6 +81,10 @@ module Reacon
         self.score = attributes[:'score']
       else
         self.score = nil
+      end
+
+      if attributes.key?(:'seen')
+        self.seen = attributes[:'seen']
       end
     end
 
@@ -131,7 +139,8 @@ module Reacon
       return true if self.equal?(o)
       self.class == o.class &&
           pattern == o.pattern &&
-          score == o.score
+          score == o.score &&
+          seen == o.seen
     end
 
     # @see the `==` method
@@ -143,7 +152,7 @@ module Reacon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [pattern, score].hash
+      [pattern, score, seen].hash
     end
 
     # Builds the object from hash

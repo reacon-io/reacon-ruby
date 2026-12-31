@@ -17,6 +17,9 @@ module Reacon
   class VerificationResult < ApiModelBase
     attr_accessor :accepts_all
 
+    # What the mail server said about the address. Missing on older stored results. Known values: accepted, recipient_invalid, route_blocked, retryable, unresolved. Clients preserve future values.
+    attr_accessor :answer
+
     attr_accessor :cached
 
     # Known values: live, 1d, 1w, 1m. Clients preserve future values.
@@ -24,7 +27,16 @@ module Reacon
 
     attr_accessor :catch_all
 
+    # When the mail server was asked. Earlier than the request when cached is true; only the day (midnight UTC) when it was not a check of your team.
+    attr_accessor :checked_at
+
+    # Whether the domain is known for throwaway addresses. False also when that was not tested: read disposableChecked first.
     attr_accessor :disposable
+
+    # Whether disposable was really tested. When it is false or missing, disposable says nothing.
+    attr_accessor :disposable_checked
+
+    attr_accessor :last_clear
 
     attr_accessor :mx_host
 
@@ -39,10 +51,14 @@ module Reacon
     def self.attribute_map
       {
         :'accepts_all' => :'acceptsAll',
+        :'answer' => :'answer',
         :'cached' => :'cached',
         :'cache_policy' => :'cachePolicy',
         :'catch_all' => :'catchAll',
+        :'checked_at' => :'checkedAt',
         :'disposable' => :'disposable',
+        :'disposable_checked' => :'disposableChecked',
+        :'last_clear' => :'lastClear',
         :'mx_host' => :'mxHost',
         :'resolved_ip' => :'resolvedIp',
         :'score' => :'score',
@@ -64,10 +80,14 @@ module Reacon
     def self.openapi_types
       {
         :'accepts_all' => :'Boolean',
+        :'answer' => :'String',
         :'cached' => :'Boolean',
         :'cache_policy' => :'String',
         :'catch_all' => :'Boolean',
+        :'checked_at' => :'Time',
         :'disposable' => :'Boolean',
+        :'disposable_checked' => :'Boolean',
+        :'last_clear' => :'LastClearResult',
         :'mx_host' => :'String',
         :'resolved_ip' => :'String',
         :'score' => :'Float',
@@ -104,6 +124,10 @@ module Reacon
         self.accepts_all = nil
       end
 
+      if attributes.key?(:'answer')
+        self.answer = attributes[:'answer']
+      end
+
       if attributes.key?(:'cached')
         self.cached = attributes[:'cached']
       end
@@ -118,10 +142,22 @@ module Reacon
         self.catch_all = nil
       end
 
+      if attributes.key?(:'checked_at')
+        self.checked_at = attributes[:'checked_at']
+      end
+
       if attributes.key?(:'disposable')
         self.disposable = attributes[:'disposable']
       else
         self.disposable = nil
+      end
+
+      if attributes.key?(:'disposable_checked')
+        self.disposable_checked = attributes[:'disposable_checked']
+      end
+
+      if attributes.key?(:'last_clear')
+        self.last_clear = attributes[:'last_clear']
       end
 
       if attributes.key?(:'mx_host')
@@ -209,10 +245,14 @@ module Reacon
       return true if self.equal?(o)
       self.class == o.class &&
           accepts_all == o.accepts_all &&
+          answer == o.answer &&
           cached == o.cached &&
           cache_policy == o.cache_policy &&
           catch_all == o.catch_all &&
+          checked_at == o.checked_at &&
           disposable == o.disposable &&
+          disposable_checked == o.disposable_checked &&
+          last_clear == o.last_clear &&
           mx_host == o.mx_host &&
           resolved_ip == o.resolved_ip &&
           score == o.score &&
@@ -228,7 +268,7 @@ module Reacon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [accepts_all, cached, cache_policy, catch_all, disposable, mx_host, resolved_ip, score, status].hash
+      [accepts_all, answer, cached, cache_policy, catch_all, checked_at, disposable, disposable_checked, last_clear, mx_host, resolved_ip, score, status].hash
     end
 
     # Builds the object from hash

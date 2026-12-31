@@ -15,6 +15,9 @@ require 'time'
 
 module Reacon
   class CapabilityEmailFound < ApiModelBase
+    # The day of the check behind the status, as midnight UTC. Missing when it is not known.
+    attr_accessor :checked_at
+
     attr_accessor :confidence
 
     attr_accessor :email
@@ -26,6 +29,7 @@ module Reacon
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
+        :'checked_at' => :'checkedAt',
         :'confidence' => :'confidence',
         :'email' => :'email',
         :'freshness' => :'freshness',
@@ -46,6 +50,7 @@ module Reacon
     # Attribute type mapping.
     def self.openapi_types
       {
+        :'checked_at' => :'Time',
         :'confidence' => :'Float',
         :'email' => :'String',
         :'freshness' => :'String',
@@ -74,6 +79,10 @@ module Reacon
         end
         h[k.to_sym] = v
       }
+
+      if attributes.key?(:'checked_at')
+        self.checked_at = attributes[:'checked_at']
+      end
 
       if attributes.key?(:'confidence')
         self.confidence = attributes[:'confidence']
@@ -180,6 +189,7 @@ module Reacon
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          checked_at == o.checked_at &&
           confidence == o.confidence &&
           email == o.email &&
           freshness == o.freshness &&
@@ -195,7 +205,7 @@ module Reacon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [confidence, email, freshness, status].hash
+      [checked_at, confidence, email, freshness, status].hash
     end
 
     # Builds the object from hash

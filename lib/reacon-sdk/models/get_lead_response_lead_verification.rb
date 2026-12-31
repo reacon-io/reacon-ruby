@@ -19,11 +19,14 @@ module Reacon
 
     attr_accessor :status
 
+    attr_accessor :verified_at
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'confidence_score' => :'confidence_score',
-        :'status' => :'status'
+        :'status' => :'status',
+        :'verified_at' => :'verified_at'
       }
     end
 
@@ -41,7 +44,8 @@ module Reacon
     def self.openapi_types
       {
         :'confidence_score' => :'Float',
-        :'status' => :'String'
+        :'status' => :'String',
+        :'verified_at' => :'Time'
       }
     end
 
@@ -49,7 +53,8 @@ module Reacon
     def self.openapi_nullable
       Set.new([
         :'confidence_score',
-        :'status'
+        :'status',
+        :'verified_at'
       ])
     end
 
@@ -80,6 +85,10 @@ module Reacon
       else
         self.status = nil
       end
+
+      if attributes.key?(:'verified_at')
+        self.verified_at = attributes[:'verified_at']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -103,7 +112,8 @@ module Reacon
       return true if self.equal?(o)
       self.class == o.class &&
           confidence_score == o.confidence_score &&
-          status == o.status
+          status == o.status &&
+          verified_at == o.verified_at
     end
 
     # @see the `==` method
@@ -115,7 +125,7 @@ module Reacon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [confidence_score, status].hash
+      [confidence_score, status, verified_at].hash
     end
 
     # Builds the object from hash

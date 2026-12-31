@@ -15,17 +15,32 @@ require 'time'
 
 module Reacon
   class VerificationResponse < ApiModelBase
+    attr_accessor :message
+
+    # When the mail server is asked again, if it said \"later\".
+    attr_accessor :next_retry_at
+
     attr_accessor :result
 
+    # Seconds to wait before sending the request again; the same as the Retry-After header.
+    attr_accessor :retry_after_seconds
+
     attr_accessor :stages
+
+    # Only while the check is not finished: queued or processing. Clients preserve future values.
+    attr_accessor :state
 
     attr_accessor :updated_at
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
+        :'message' => :'message',
+        :'next_retry_at' => :'nextRetryAt',
         :'result' => :'result',
+        :'retry_after_seconds' => :'retryAfterSeconds',
         :'stages' => :'stages',
+        :'state' => :'state',
         :'updated_at' => :'updatedAt'
       }
     end
@@ -43,8 +58,12 @@ module Reacon
     # Attribute type mapping.
     def self.openapi_types
       {
+        :'message' => :'String',
+        :'next_retry_at' => :'Time',
         :'result' => :'VerificationResult',
+        :'retry_after_seconds' => :'Integer',
         :'stages' => :'Array<VerificationStage>',
+        :'state' => :'String',
         :'updated_at' => :'Time'
       }
     end
@@ -71,10 +90,22 @@ module Reacon
         h[k.to_sym] = v
       }
 
+      if attributes.key?(:'message')
+        self.message = attributes[:'message']
+      end
+
+      if attributes.key?(:'next_retry_at')
+        self.next_retry_at = attributes[:'next_retry_at']
+      end
+
       if attributes.key?(:'result')
         self.result = attributes[:'result']
       else
         self.result = nil
+      end
+
+      if attributes.key?(:'retry_after_seconds')
+        self.retry_after_seconds = attributes[:'retry_after_seconds']
       end
 
       if attributes.key?(:'stages')
@@ -83,6 +114,10 @@ module Reacon
         end
       else
         self.stages = nil
+      end
+
+      if attributes.key?(:'state')
+        self.state = attributes[:'state']
       end
 
       if attributes.key?(:'updated_at')
@@ -101,6 +136,10 @@ module Reacon
         invalid_properties.push('invalid value for "result", result cannot be nil.')
       end
 
+      if !@retry_after_seconds.nil? && @retry_after_seconds < 1
+        invalid_properties.push('invalid value for "retry_after_seconds", must be greater than or equal to 1.')
+      end
+
       if @stages.nil?
         invalid_properties.push('invalid value for "stages", stages cannot be nil.')
       end
@@ -117,6 +156,7 @@ module Reacon
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
       return false if @result.nil?
+      return false if !@retry_after_seconds.nil? && @retry_after_seconds < 1
       return false if @stages.nil?
       return false if @updated_at.nil?
       true
@@ -130,6 +170,20 @@ module Reacon
       end
 
       @result = result
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] retry_after_seconds Value to be assigned
+    def retry_after_seconds=(retry_after_seconds)
+      if retry_after_seconds.nil?
+        fail ArgumentError, 'retry_after_seconds cannot be nil'
+      end
+
+      if retry_after_seconds < 1
+        fail ArgumentError, 'invalid value for "retry_after_seconds", must be greater than or equal to 1.'
+      end
+
+      @retry_after_seconds = retry_after_seconds
     end
 
     # Custom attribute writer method with validation
@@ -157,8 +211,12 @@ module Reacon
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          message == o.message &&
+          next_retry_at == o.next_retry_at &&
           result == o.result &&
+          retry_after_seconds == o.retry_after_seconds &&
           stages == o.stages &&
+          state == o.state &&
           updated_at == o.updated_at
     end
 
@@ -171,7 +229,7 @@ module Reacon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [result, stages, updated_at].hash
+      [message, next_retry_at, result, retry_after_seconds, stages, state, updated_at].hash
     end
 
     # Builds the object from hash

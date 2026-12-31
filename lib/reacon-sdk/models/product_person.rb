@@ -33,6 +33,9 @@ module Reacon
 
     attr_accessor :position
 
+    # The day of the check behind verificationStatus, as midnight UTC. Check an address again when it is older than 30 days.
+    attr_accessor :verification_checked_at
+
     attr_accessor :verification_status
 
     # Attribute mapping from ruby-style variable name to JSON key.
@@ -47,6 +50,7 @@ module Reacon
         :'location' => :'location',
         :'phone' => :'phone',
         :'position' => :'position',
+        :'verification_checked_at' => :'verificationCheckedAt',
         :'verification_status' => :'verificationStatus'
       }
     end
@@ -73,6 +77,7 @@ module Reacon
         :'location' => :'String',
         :'phone' => :'String',
         :'position' => :'String',
+        :'verification_checked_at' => :'Time',
         :'verification_status' => :'String'
       }
     end
@@ -87,6 +92,7 @@ module Reacon
         :'location',
         :'phone',
         :'position',
+        :'verification_checked_at',
         :'verification_status'
       ])
     end
@@ -161,6 +167,10 @@ module Reacon
         self.position = nil
       end
 
+      if attributes.key?(:'verification_checked_at')
+        self.verification_checked_at = attributes[:'verification_checked_at']
+      end
+
       if attributes.key?(:'verification_status')
         self.verification_status = attributes[:'verification_status']
       else
@@ -227,6 +237,7 @@ module Reacon
           location == o.location &&
           phone == o.phone &&
           position == o.position &&
+          verification_checked_at == o.verification_checked_at &&
           verification_status == o.verification_status
     end
 
@@ -239,7 +250,7 @@ module Reacon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [confidence, email, first_name, id, last_name, linkedin, location, phone, position, verification_status].hash
+      [confidence, email, first_name, id, last_name, linkedin, location, phone, position, verification_checked_at, verification_status].hash
     end
 
     # Builds the object from hash
