@@ -15,6 +15,7 @@ require 'time'
 
 module Reacon
   class MailPostDeliverabilityMailboxesByMailboxIdPauseRequest < ApiModelBase
+    # Additional server validation applies; this structural schema does not express every contextual or cross-field rule.
     attr_accessor :reason
 
     # Attribute mapping from ruby-style variable name to JSON key.

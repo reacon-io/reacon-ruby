@@ -31,6 +31,9 @@ module Reacon
 
     attr_accessor :full_name
 
+    # Whether this email is known to have an account on a platform, from the last 30 days. Web insights says where. false: none is known.
+    attr_accessor :has_accounts
+
     attr_accessor :id
 
     attr_accessor :last_name
@@ -73,6 +76,7 @@ module Reacon
         :'first_name' => :'first_name',
         :'first_seen' => :'first_seen',
         :'full_name' => :'full_name',
+        :'has_accounts' => :'has_accounts',
         :'id' => :'id',
         :'last_name' => :'last_name',
         :'last_seen' => :'last_seen',
@@ -111,6 +115,7 @@ module Reacon
         :'first_name' => :'String',
         :'first_seen' => :'String',
         :'full_name' => :'String',
+        :'has_accounts' => :'Boolean',
         :'id' => :'String',
         :'last_name' => :'String',
         :'last_seen' => :'String',
@@ -196,6 +201,10 @@ module Reacon
 
       if attributes.key?(:'full_name')
         self.full_name = attributes[:'full_name']
+      end
+
+      if attributes.key?(:'has_accounts')
+        self.has_accounts = attributes[:'has_accounts']
       end
 
       if attributes.key?(:'id')
@@ -432,6 +441,7 @@ module Reacon
           first_name == o.first_name &&
           first_seen == o.first_seen &&
           full_name == o.full_name &&
+          has_accounts == o.has_accounts &&
           id == o.id &&
           last_name == o.last_name &&
           last_seen == o.last_seen &&
@@ -457,7 +467,7 @@ module Reacon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [active_sources, category, created_at, domain, email, first_name, first_seen, full_name, id, last_name, last_seen, linkedin, linkedin_known, position, position_known, revealed, score, sources, sources_next_cursor, status, status_checked_at, updated_at].hash
+      [active_sources, category, created_at, domain, email, first_name, first_seen, full_name, has_accounts, id, last_name, last_seen, linkedin, linkedin_known, position, position_known, revealed, score, sources, sources_next_cursor, status, status_checked_at, updated_at].hash
     end
 
     # Builds the object from hash
