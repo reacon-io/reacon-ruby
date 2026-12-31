@@ -58,6 +58,8 @@ module Reacon
     # Known values: VALID, CATCHALL, UNKNOWN, INVALID. Clients preserve future values.
     attr_accessor :status
 
+    attr_accessor :status_checked_at
+
     attr_accessor :updated_at
 
     # Attribute mapping from ruby-style variable name to JSON key.
@@ -83,6 +85,7 @@ module Reacon
         :'sources' => :'sources',
         :'sources_next_cursor' => :'sourcesNextCursor',
         :'status' => :'status',
+        :'status_checked_at' => :'status_checked_at',
         :'updated_at' => :'updated_at'
       }
     end
@@ -120,6 +123,7 @@ module Reacon
         :'sources' => :'Array<EmailPageResultsInnerSourcesInner>',
         :'sources_next_cursor' => :'String',
         :'status' => :'String',
+        :'status_checked_at' => :'String',
         :'updated_at' => :'String'
       }
     end
@@ -136,6 +140,7 @@ module Reacon
         :'linkedin',
         :'position',
         :'sources_next_cursor',
+        :'status_checked_at',
       ])
     end
 
@@ -251,6 +256,10 @@ module Reacon
         self.status = attributes[:'status']
       else
         self.status = nil
+      end
+
+      if attributes.key?(:'status_checked_at')
+        self.status_checked_at = attributes[:'status_checked_at']
       end
 
       if attributes.key?(:'updated_at')
@@ -435,6 +444,7 @@ module Reacon
           sources == o.sources &&
           sources_next_cursor == o.sources_next_cursor &&
           status == o.status &&
+          status_checked_at == o.status_checked_at &&
           updated_at == o.updated_at
     end
 
@@ -447,7 +457,7 @@ module Reacon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [active_sources, category, created_at, domain, email, first_name, first_seen, full_name, id, last_name, last_seen, linkedin, linkedin_known, position, position_known, revealed, score, sources, sources_next_cursor, status, updated_at].hash
+      [active_sources, category, created_at, domain, email, first_name, first_seen, full_name, id, last_name, last_seen, linkedin, linkedin_known, position, position_known, revealed, score, sources, sources_next_cursor, status, status_checked_at, updated_at].hash
     end
 
     # Builds the object from hash

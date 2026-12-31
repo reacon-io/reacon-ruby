@@ -14,11 +14,13 @@ require 'date'
 require 'time'
 
 module Reacon
-  # Each item has either result or error. An item failure does not change the batch HTTP 200 status.
+  # Each item has one of result, pending or error. pending means the mail server has not answered yet: send that address again after retryAfterSeconds. An item failure does not change the batch HTTP 200 status.
   class BatchVerificationItem < ApiModelBase
     attr_accessor :email
 
     attr_accessor :error
+
+    attr_accessor :pending
 
     attr_accessor :result
 
@@ -29,6 +31,7 @@ module Reacon
       {
         :'email' => :'email',
         :'error' => :'error',
+        :'pending' => :'pending',
         :'result' => :'result',
         :'stages' => :'stages'
       }
@@ -49,6 +52,7 @@ module Reacon
       {
         :'email' => :'String',
         :'error' => :'BatchVerificationError',
+        :'pending' => :'VerificationPending',
         :'result' => :'VerificationResult',
         :'stages' => :'Array<VerificationStage>'
       }
@@ -84,6 +88,10 @@ module Reacon
 
       if attributes.key?(:'error')
         self.error = attributes[:'error']
+      end
+
+      if attributes.key?(:'pending')
+        self.pending = attributes[:'pending']
       end
 
       if attributes.key?(:'result')
@@ -151,6 +159,7 @@ module Reacon
       self.class == o.class &&
           email == o.email &&
           error == o.error &&
+          pending == o.pending &&
           result == o.result &&
           stages == o.stages
     end
@@ -164,7 +173,7 @@ module Reacon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [email, error, result, stages].hash
+      [email, error, pending, result, stages].hash
     end
 
     # Builds the object from hash

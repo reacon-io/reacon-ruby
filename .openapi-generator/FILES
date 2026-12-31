@@ -173,6 +173,7 @@ lib/reacon-sdk/models/integration_provider_list.rb
 lib/reacon-sdk/models/integration_provider_list_providers_inner.rb
 lib/reacon-sdk/models/integration_provider_list_providers_inner_connectability.rb
 lib/reacon-sdk/models/integration_provider_list_providers_inner_readiness.rb
+lib/reacon-sdk/models/last_clear_result.rb
 lib/reacon-sdk/models/lead_export_inner.rb
 lib/reacon-sdk/models/lead_export_inner_company.rb
 lib/reacon-sdk/models/lead_export_inner_person.rb
@@ -673,6 +674,7 @@ lib/reacon-sdk/models/update_lead_response.rb
 lib/reacon-sdk/models/update_lead_response_lead.rb
 lib/reacon-sdk/models/update_sheet_workflow_state_request.rb
 lib/reacon-sdk/models/verification_final.rb
+lib/reacon-sdk/models/verification_pending.rb
 lib/reacon-sdk/models/verification_progress.rb
 lib/reacon-sdk/models/verification_response.rb
 lib/reacon-sdk/models/verification_result.rb
