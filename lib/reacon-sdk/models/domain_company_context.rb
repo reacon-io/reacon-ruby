@@ -15,6 +15,8 @@ require 'time'
 
 module Reacon
   class DomainCompanyContext < ApiModelBase
+    attr_accessor :accounts
+
     attr_accessor :company
 
     attr_accessor :domain
@@ -22,6 +24,7 @@ module Reacon
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
+        :'accounts' => :'accounts',
         :'company' => :'company',
         :'domain' => :'domain'
       }
@@ -40,6 +43,7 @@ module Reacon
     # Attribute type mapping.
     def self.openapi_types
       {
+        :'accounts' => :'InsightAccounts',
         :'company' => :'DomainCompanyContextCompany',
         :'domain' => :'String'
       }
@@ -67,6 +71,10 @@ module Reacon
         end
         h[k.to_sym] = v
       }
+
+      if attributes.key?(:'accounts')
+        self.accounts = attributes[:'accounts']
+      end
 
       if attributes.key?(:'company')
         self.company = attributes[:'company']
@@ -116,6 +124,7 @@ module Reacon
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          accounts == o.accounts &&
           company == o.company &&
           domain == o.domain
     end
@@ -129,7 +138,7 @@ module Reacon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [company, domain].hash
+      [accounts, company, domain].hash
     end
 
     # Builds the object from hash
