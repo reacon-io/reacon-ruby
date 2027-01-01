@@ -38,6 +38,9 @@ module Reacon
 
     attr_accessor :last_clear
 
+    # Sent as true when the mailbox exists but is full: it takes no mail right now. status is then risky and answer is retryable, and the check is free. Try again in a week. Missing means that nothing is known about it.
+    attr_accessor :mailbox_full
+
     attr_accessor :mx_host
 
     attr_accessor :resolved_ip
@@ -59,6 +62,7 @@ module Reacon
         :'disposable' => :'disposable',
         :'disposable_checked' => :'disposableChecked',
         :'last_clear' => :'lastClear',
+        :'mailbox_full' => :'mailboxFull',
         :'mx_host' => :'mxHost',
         :'resolved_ip' => :'resolvedIp',
         :'score' => :'score',
@@ -88,6 +92,7 @@ module Reacon
         :'disposable' => :'Boolean',
         :'disposable_checked' => :'Boolean',
         :'last_clear' => :'LastClearResult',
+        :'mailbox_full' => :'Boolean',
         :'mx_host' => :'String',
         :'resolved_ip' => :'String',
         :'score' => :'Float',
@@ -158,6 +163,10 @@ module Reacon
 
       if attributes.key?(:'last_clear')
         self.last_clear = attributes[:'last_clear']
+      end
+
+      if attributes.key?(:'mailbox_full')
+        self.mailbox_full = attributes[:'mailbox_full']
       end
 
       if attributes.key?(:'mx_host')
@@ -253,6 +262,7 @@ module Reacon
           disposable == o.disposable &&
           disposable_checked == o.disposable_checked &&
           last_clear == o.last_clear &&
+          mailbox_full == o.mailbox_full &&
           mx_host == o.mx_host &&
           resolved_ip == o.resolved_ip &&
           score == o.score &&
@@ -268,7 +278,7 @@ module Reacon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [accepts_all, answer, cached, cache_policy, catch_all, checked_at, disposable, disposable_checked, last_clear, mx_host, resolved_ip, score, status].hash
+      [accepts_all, answer, cached, cache_policy, catch_all, checked_at, disposable, disposable_checked, last_clear, mailbox_full, mx_host, resolved_ip, score, status].hash
     end
 
     # Builds the object from hash
