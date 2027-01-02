@@ -36,6 +36,9 @@ module Reacon
 
     attr_accessor :id
 
+    # Whether your team has Web insights of this email open: asking for them again takes no credits. It says nothing about other teams.
+    attr_accessor :insights_open
+
     attr_accessor :last_name
 
     attr_accessor :last_seen
@@ -78,6 +81,7 @@ module Reacon
         :'full_name' => :'full_name',
         :'has_accounts' => :'has_accounts',
         :'id' => :'id',
+        :'insights_open' => :'insights_open',
         :'last_name' => :'last_name',
         :'last_seen' => :'last_seen',
         :'linkedin' => :'linkedin',
@@ -117,6 +121,7 @@ module Reacon
         :'full_name' => :'String',
         :'has_accounts' => :'Boolean',
         :'id' => :'String',
+        :'insights_open' => :'Boolean',
         :'last_name' => :'String',
         :'last_seen' => :'String',
         :'linkedin' => :'String',
@@ -211,6 +216,10 @@ module Reacon
         self.id = attributes[:'id']
       else
         self.id = nil
+      end
+
+      if attributes.key?(:'insights_open')
+        self.insights_open = attributes[:'insights_open']
       end
 
       if attributes.key?(:'last_name')
@@ -443,6 +452,7 @@ module Reacon
           full_name == o.full_name &&
           has_accounts == o.has_accounts &&
           id == o.id &&
+          insights_open == o.insights_open &&
           last_name == o.last_name &&
           last_seen == o.last_seen &&
           linkedin == o.linkedin &&
@@ -467,7 +477,7 @@ module Reacon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [active_sources, category, created_at, domain, email, first_name, first_seen, full_name, has_accounts, id, last_name, last_seen, linkedin, linkedin_known, position, position_known, revealed, score, sources, sources_next_cursor, status, status_checked_at, updated_at].hash
+      [active_sources, category, created_at, domain, email, first_name, first_seen, full_name, has_accounts, id, insights_open, last_name, last_seen, linkedin, linkedin_known, position, position_known, revealed, score, sources, sources_next_cursor, status, status_checked_at, updated_at].hash
     end
 
     # Builds the object from hash
